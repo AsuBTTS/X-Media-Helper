@@ -19,7 +19,7 @@
 <button id="split-clear" type="button" hidden style="margin-top:12px">移除图片</button>
 <p id="split-status" class="note" role="status"></p></aside>
 <section><div class="bar"><h2 style="margin:0">分片预览</h2><span id="split-dims" class="meta"></span></div><div class="stage"><p id="split-empty">等待整张图片</p><canvas id="split-preview" aria-label="带分割线的预览" hidden></canvas></div>
-<div class="bar"><button class="primary" id="split-save" type="button" disabled>下载全部分片 ZIP</button></div><p id="split-layout-status" class="note" aria-live="polite"></p><ol id="split-results" class="split-results"></ol>
+<div class="bar"><button class="primary" id="split-save-all" type="button" disabled>下载全部 PNG</button><button id="split-save" type="button" disabled>打包下载 ZIP</button></div><p id="split-layout-status" class="note" aria-live="polite"></p><ol id="split-results" class="split-results"></ol>
 </section></div></div></main>
 <script>
 'use strict';
@@ -197,9 +197,9 @@ function zipFiles(entries){
  for(const {name,bytes} of entries){
   const key=new TextEncoder().encode(name),sum=crc32(bytes),n=bytes.byteLength;
   const local=new Uint8Array(30+key.length),l=new DataView(local.buffer);
-  u32(l,0,0x04034b50);u16(l,4,20);u16(l,12,33);u32(l,14,sum);u32(l,18,n);u32(l,22,n);u16(l,26,key.length);local.set(key,30);
+  u32(l,0,0x04034b50);u16(l,4,20);u16(l,6,0x800);u16(l,12,33);u32(l,14,sum);u32(l,18,n);u32(l,22,n);u16(l,26,key.length);local.set(key,30);
   const dir=new Uint8Array(46+key.length),d=new DataView(dir.buffer);
-  u32(d,0,0x02014b50);u16(d,4,20);u16(d,6,20);u16(d,14,33);u32(d,16,sum);u32(d,20,n);u32(d,24,n);u16(d,28,key.length);u32(d,42,offset);dir.set(key,46);
+  u32(d,0,0x02014b50);u16(d,4,20);u16(d,6,20);u16(d,8,0x800);u16(d,14,33);u32(d,16,sum);u32(d,20,n);u32(d,24,n);u16(d,28,key.length);u32(d,42,offset);dir.set(key,46);
   bodies.push(local,bytes);centers.push(dir);offset+=local.length+n;centralSize+=dir.length;
  }
  const end=new Uint8Array(22),e=new DataView(end.buffer);
@@ -212,6 +212,10 @@ function downloadSplit(blob,name){
 }
 let mode='stitch';
 const split={image:null,busy:false,pieces:[]};
+function tileName(original,index,batch=1){
+ const base=original.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/[. ]+$/,'').trim().slice(0,100)||'image';
+ return base+(batch>1?'-'+batch:'')+'_'+String(index+1).padStart(2,'0')+'.png';
+}
 function switchTool(next,write=true){
  mode=next==='split'?'split':'stitch';
  el('stitch-panel').hidden=mode!=='stitch';el('split-panel').hidden=mode!=='split';
@@ -225,7 +229,7 @@ function splitBusy(value){
  split.busy=value;
  for(const id of ['split-drop','split-rows','split-cols','split-clear'])el(id).disabled=value;
  for(const b of document.querySelectorAll('#split-presets button, #split-results button'))b.disabled=value;
- el('split-save').disabled=value||!split.pieces.length;
+ el('split-save').disabled=el('split-save-all').disabled=value||!split.pieces.length;
 }
 async function addSplit(files){
  if(split.busy||!files.length)return;
@@ -242,7 +246,7 @@ async function addSplit(files){
 function renderSplit(){
  const p=split.image,c=el('split-preview'),host=el('split-results');
  host.replaceChildren();split.pieces=[];
- el('split-empty').hidden=!!p;c.hidden=!p;el('split-clear').hidden=!p;el('split-save').disabled=true;
+ el('split-empty').hidden=!!p;c.hidden=!p;el('split-clear').hidden=!p;el('split-save').disabled=el('split-save-all').disabled=true;
  el('split-dims').textContent=p?p.w+' × '+p.h+' px':'';
  el('split-layout-status').textContent='';
  if(!p){c.width=c.height=1;return}
@@ -261,18 +265,36 @@ function renderSplit(){
   if(w>=20&&h>=20){g.fillStyle='#151718e8';g.fillRect(x+3,y+3,size*1.95,size+7);g.fillStyle='#e3fa8c';g.fillText(String(i+1),x+6,y+7+size*.38);}
   const li=document.createElement('li'), label=document.createElement('span');
   label.textContent='第 '+(i+1)+' 片 · '+rect.w+' × '+rect.h+' px';
-  li.append(label,btn('下载 PNG','下载第 '+(i+1)+' 片 PNG',()=>exportSplit(false,i),split.busy));
+  li.append(label,btn('下载 PNG','下载第 '+(i+1)+' 片 PNG',()=>exportSplit('one',i),split.busy));
   host.append(li);
  }
  el('split-layout-status').textContent='共 '+split.pieces.length+' 片，顺序从左到右、从上到下。分割线和编号不会出现在导出图里。';
- el('split-save').disabled=split.busy;
+ el('split-save').disabled=el('split-save-all').disabled=split.busy;
 }
-async function exportSplit(all,index){
+async function exportSplit(kind,index){
  if(split.busy||!split.image||!split.pieces.length)return;
  const p=split.image,pieces=split.pieces,entries=[];let total=0;
- const wanted=all?pieces.map((_,i)=>i):[index];
+ const wanted=kind==='one'?[index]:pieces.map((_,i)=>i);
  splitBusy(true);const c=document.createElement('canvas');
  try{
+  let dir=null;
+  if(kind==='png'&&typeof window.showDirectoryPicker==='function'){
+   try{dir=await window.showDirectoryPicker({mode:'readwrite'});}
+   catch(e){if(e.name==='AbortError'){splitStatus('未选择保存文件夹。');return;}}
+  }
+  let batch=1;
+  if(dir){
+   let found=false;
+   for(;batch<=100;batch++){
+    const existing=await Promise.all(wanted.map(async i=>{
+     const name=tileName(p.name,i,batch);
+     try{await dir.getFileHandle(name);return true;}
+     catch(e){if(e.name==='NotFoundError')return false;if(e.name==='TypeMismatchError')return true;throw e;}
+    }));
+    if(!existing.some(Boolean)){found=true;break;}
+   }
+   if(!found)throw Error('这个文件夹已有同名分片，请选择其他保存位置。');
+  }
   for(const i of wanted){
    const {x,y,w,h}=pieces[i];
    if(w>32767||h>32767||w*h>80000000)throw Error('有分片超过浏览器保护尺寸，请增加行列数，不会自动缩小原图。');
@@ -280,14 +302,22 @@ async function exportSplit(all,index){
    const g=c.getContext('2d');if(!g)throw Error('浏览器无法分配分片画布。');
    g.imageSmoothingEnabled=false;g.drawImage(p.img,x,y,w,h,0,0,w,h);
    const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('浏览器无法编码该分片。')),'image/png'));
-   const name='tile-'+String(i+1).padStart(2,'0')+'-'+w+'x'+h+'.png';
-   if(!all){downloadSplit(blob,name);break;}
-   total+=blob.size;
-   if(total>150*1024*1024)throw Error('ZIP 已超过 150 MB，请分别下载各片。');
-   entries.push({name,bytes:new Uint8Array(await blob.arrayBuffer())});
+   const name=tileName(p.name,i,batch);
+   if(kind==='one'){downloadSplit(blob,name);break;}
+   if(dir){
+    const handle=await dir.getFileHandle(name,{create:true});
+    const stream=await handle.createWritable();
+    try{await stream.write(blob);await stream.close()}catch(e){await stream.abort().catch(()=>{});throw e;}
+   }else if(kind==='png'){
+    downloadSplit(blob,name);
+   }else{
+    total+=blob.size;
+    if(total>150*1024*1024)throw Error('ZIP 已超过 150 MB，请使用下载全部 PNG 或分开下载。');
+    entries.push({name,bytes:new Uint8Array(await blob.arrayBuffer())});
+   }
   }
-  if(all)downloadSplit(zipFiles(entries),'x-image-tiles-'+pieces.length+'.zip');
-  splitStatus(all?'已生成 '+entries.length+' 张原像素 PNG 的 ZIP。':'已生成第 '+(index+1)+' 片原像素 PNG。');
+  if(kind==='zip')downloadSplit(zipFiles(entries),'x-image-tiles-'+pieces.length+'.zip');
+  splitStatus(kind==='zip'?'已生成 '+entries.length+' 张原像素 PNG 的 ZIP。':kind==='one'?'已生成 '+tileName(p.name,index)+'。':dir?'已保存 '+pieces.length+' 张带序号的 PNG。':'已请求下载 '+pieces.length+' 张 PNG。若浏览器询问，请允许下载多个文件。');
  }catch(e){splitStatus(e.message,true)}
  finally{c.width=c.height=1;splitBusy(false)}
 }
@@ -299,7 +329,8 @@ el('split-drop').ondragleave=()=>el('split-drop').classList.remove('over');
 el('split-presets').onclick=e=>{const preset=e.target.closest('button[data-grid]');if(preset&&!split.busy)splitPreset(preset.dataset.grid);};
 el('split-rows').oninput=renderSplit;el('split-cols').oninput=renderSplit;
 el('split-clear').onclick=()=>{if(!split.busy&&split.image){revoke([split.image]);split.image=null;splitStatus('');renderSplit();}};
-el('split-save').onclick=()=>exportSplit(true);
+el('split-save').onclick=()=>exportSplit('zip');
+el('split-save-all').onclick=()=>exportSplit('png');
 if(typeof location!=='undefined'){
  switchTool(location.hash==='#split'?'split':'stitch',false);
  window.addEventListener('hashchange',()=>switchTool(location.hash==='#split'?'split':'stitch',false));
