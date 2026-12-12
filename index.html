@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接片 · 图片拼接</title>
+<style>
+:root{color-scheme:dark;--bg:#141515;--panel:#1e2020;--edge:#383b38;--ink:#f3f2e9;--muted:#a6aaa0;--accent:#e3fa8c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:30px 20px 55px}header{margin-bottom:24px}.tag{font-size:12px;letter-spacing:.22em;color:var(--accent)}h1{font-size:clamp(37px,7vw,72px);line-height:1.03;margin:.15em 0}p{color:var(--muted);margin:0}section,aside{min-width:0;background:var(--panel);border:1px solid var(--edge);border-radius:15px;padding:16px}.tools{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:15px;margin-top:15px}form,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}input,button,select{font:inherit;color:inherit;background:#292b29;border:1px solid var(--edge);border-radius:8px;padding:8px 12px}input{min-width:0;flex:1}button,select{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--accent);color:#181b0e;border-color:transparent;font-weight:650}.note{font-size:12px;margin-top:8px}.drop{border:1px dashed #717968;border-radius:10px;text-align:center;padding:20px 5px;background:#242721;color:var(--ink);width:100%;margin-bottom:12px}.drop.over{background:#41512a}h2{font-size:15px;margin:0 0 10px}.tiles{display:grid;gap:6px;margin:0;padding:0;list-style:none}.tile{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px;border:1px solid var(--edge);border-radius:8px;cursor:grab}.tile img{width:42px;height:38px;object-fit:contain;background:#111}.tile b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.tile small{color:var(--muted)}.tile button{padding:4px 6px;font-size:12px}.tile.over{border-color:var(--accent)}.stage{border-radius:9px;min-height:285px;display:grid;place-items:center;overflow:hidden;margin:12px 0;background:repeating-conic-gradient(#232524 0% 25%,#2b2e2c 0% 50%) 50%/22px 22px}.stage canvas{display:block;max-width:100%;max-height:65vh;object-fit:contain}.stage canvas[hidden], [hidden]{display:none!important}.meta{font-variant-numeric:tabular-nums;color:var(--accent)}#status{min-height:1.5em;margin-top:8px;color:var(--muted)}#status.error{color:#ffb39f}@media(max-width:700px){.tools{grid-template-columns:1fr}.stage{min-height:220px}main{padding:20px 10px}}
+</style></head>
+<body><main><header><div class="tag">IMAGE STITCH / 在线工具</div><h1>接片</h1><p>拼回被拆开的图。按原始像素拼接，不拉伸、不裁剪。</p></header>
+<section><form id="source"><input id="post" aria-label="X 帖子链接" placeholder="粘贴 x.com 或 twitter.com 帖子链接" inputmode="url" spellcheck="false" autocapitalize="none" required><button id="import" class="primary">按顺序导入原图</button></form><p class="note">浏览器通过 FxEmbed 查询公开帖的图序，再直接从 X CDN 载入原尺寸（orig）。拖入的本地图不会上传。</p><div id="status" role="status" aria-live="polite"></div></section>
+<div class="tools"><aside><h2>图片顺序</h2><button id="drop" class="drop" type="button">拖入图片，或点这里选图</button><input id="files" type="file" accept="image/*" multiple hidden><ol id="tiles" class="tiles"></ol><p id="hint" class="note">把拆开的图片拖进来，或从上方导入推文。列表可拖动排序，手机可点上移、下移。</p><button id="clear" type="button" hidden style="margin-top:10px">清空</button></aside>
+<section><div class="bar"><label for="layout">布局</label><select id="layout"><option value="auto">自动</option><option value="across">横向</option><option value="down">纵向</option><option value="grid">每行两张</option></select><span id="meta" class="meta"></span></div><div class="stage"><p id="empty">等待图片</p><canvas id="preview" aria-label="拼接预览" hidden></canvas></div><div class="bar"><button class="primary" id="save" disabled>下载原像素 PNG</button><p id="geometry" class="note">预览缩小不影响导出尺寸。</p></div></section></div></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), state={items:[],serial:0,layout:null,drag:null,busy:false};
+const publicHosts=new Set(['x.com','www.x.com','mobile.x.com','twitter.com','www.twitter.com','mobile.twitter.com']);
+function postId(raw){
+ try {
+  const u=new URL(raw.trim());
+  if(publicHosts.has(u.host.toLowerCase()) && ['https:','http:'].includes(u.protocol) && !u.username && !u.password)
+   return /^\/(?:[A-Za-z0-9_]+\/status|i\/(?:web\/)?status)\/([0-9]{5,24})(?:\/(?:photo|video)\/[0-9]+)?\/?$/.exec(u.pathname)?.[1]||'';
+ } catch {}
+ return '';
+}
+function originalPhotos(payload){
+ const m=(payload.tweet||payload.status)?.media;
+ const photos=Array.isArray(m?.all)?m.all:(Array.isArray(m?.photos)?m.photos:[]);
+ return photos.flatMap(p=>{
+  try{
+   if(!['photo','image'].includes(p.type??'photo'))return [];
+   const u=new URL(p.url);
+   const match=/^\/media\/([A-Za-z0-9_-]{3,100})(?:\.(jpg|jpeg|png|webp|gif))?$/i.exec(u.pathname);
+   if(u.origin!=='https://pbs.twimg.com'||u.username||u.password||!match)return [];
+   const fmt=(match[2]||u.searchParams.get('format')||'jpg').toLowerCase();
+   if(!/^(jpg|jpeg|png|webp|gif)$/.test(fmt))return [];
+   return ['https://pbs.twimg.com/media/'+match[1]+'?format='+fmt+'&name=orig'];
+  }catch{return []}
+ }).slice(0,4);
+}
+function status(msg,isError=false){el('status').textContent=msg;el('status').classList.toggle('error',isError)}
+async function publicFetch(url){
+ return fetch(url,{mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)});
+}
+async function fetchPost(raw){
+ const id=postId(raw);
+ if(!id)throw Error('请粘贴公开 X / Twitter 帖子的完整链接。');
+ let response;
+ try{response=await publicFetch('https://api.fxtwitter.com/status/'+id)}
+ catch{throw Error('浏览器连不上 FxEmbed。检查网络，或下载原图后手动选图。')}
+ if(response.status===404)throw Error('FxEmbed 没找到这条帖子。请确认它可公开访问。');
+ if(!response.ok)throw Error('FxEmbed 暂时无法读取该帖（HTTP '+response.status+'）。');
+ const items=originalPhotos(await response.json());
+ if(!items.length)throw Error('该帖没有可导入的直接图片。');
+ return items;
+}
+async function fetchImage(url){
+ const r=await publicFetch(url);
+ if(!r.ok)throw Error('X 原图下载失败（HTTP '+r.status+'），未使用缩略图。');
+ if(!r.headers.get('content-type')?.startsWith('image/'))throw Error('X 没有返回图片。');
+ return r.blob();
+}
+async function load(blob,name){
+  const url=URL.createObjectURL(blob), img=new Image();
+  img.src=url;
+  try{await img.decode();if(!img.naturalWidth||!img.naturalHeight)throw Error()}
+  catch{URL.revokeObjectURL(url);throw Error('无法解码图片：'+name)}
+  return {url,img,name,w:img.naturalWidth,h:img.naturalHeight,id:++state.serial};
+}
+function revoke(items){for(const p of items)URL.revokeObjectURL(p.url)}
+function setBusy(value){state.busy=value;el('import').disabled=value;el('drop').disabled=value;el('clear').disabled=value;el('save').disabled=value||!state.layout}
+async function add(files){
+  if(state.busy||!files.length)return;
+  setBusy(true);
+  const added=[], bad=[];try{
+    for(const f of files){try{added.push(await load(f,f.name))}catch(e){bad.push(e.message)}}
+    state.items.push(...added);status(bad.length?`已加入 ${added.length} 张；${bad.join('；')}`:`已加入 ${added.length} 张。`,!!bad.length);render();
+  }finally{setBusy(false)}
+}
+el('source').onsubmit=async e=>{
+  e.preventDefault();if(state.busy)return;setBusy(true);status('正在读取帖子图片…');
+  let loaded=[];try{
+    const items=await fetchPost(el('post').value);
+    for(const [i,p] of items.entries()){
+      status(`正在加载原图 ${i+1} / ${items.length}…`);
+      try{loaded.push(await load(await fetchImage(p),`帖子图 ${i+1}`))}
+      catch(e){throw Error(`第 ${i+1} 张：${e.message}`)}
+    }
+    revoke(state.items);state.items=loaded;loaded=[];el('layout').value='auto';
+    status(`已按贴文顺序导入 ${state.items.length} 张原图。`);render();
+  }catch(e){revoke(loaded);status(e.message+' 现有图片未替换。',true)}
+  finally{setBusy(false)}
+};
+el('drop').onclick=()=>el('files').click();el('files').onchange=e=>{add([...e.target.files]);e.target.value=''};
+window.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
+window.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();el('drop').classList.remove('over');add([...e.dataTransfer.files])}});
+el('drop').ondragover=e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();el('drop').classList.add('over')}};
+el('drop').ondragleave=()=>el('drop').classList.remove('over');
+function move(from,to){if(state.busy||from===to||to<0||to>=state.items.length)return;state.items.splice(to,0,state.items.splice(from,1)[0]);render()}
+function btn(label,title,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',title);b.title=title;b.disabled=disabled;b.onclick=fn;return b}
+function list(){
+  const host=el('tiles');host.replaceChildren();el('clear').hidden=!state.items.length;
+  state.items.forEach((p,i)=>{
+    const row=document.createElement('li');row.className='tile';row.draggable=true;row.dataset.index=i;
+    const im=document.createElement('img');im.src=p.url;im.alt='';
+    const info=document.createElement('span'), name=document.createElement('b'), dims=document.createElement('small');
+    name.textContent=(i+1)+'. '+p.name;dims.textContent=p.w+' × '+p.h;info.append(name,dims);
+    const controls=document.createElement('span');
+    controls.append(btn('上移','上移第 '+(i+1)+' 张',()=>move(i,i-1),!i),btn('下移','下移第 '+(i+1)+' 张',()=>move(i,i+1),i===state.items.length-1),btn('×','删除第 '+(i+1)+' 张',()=>{if(!state.busy){revoke(state.items.splice(i,1));render()}}));
+    row.ondragstart=e=>{state.drag=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};
+    row.ondragend=()=>{state.drag=null;for(const item of host.children)item.classList.remove('over')};
+    row.ondragover=e=>{if(state.drag!==null){e.preventDefault();row.classList.add('over')}};
+    row.ondragleave=()=>row.classList.remove('over');
+    row.ondrop=e=>{if(state.drag!==null){e.preventDefault();e.stopPropagation();const j=state.drag;state.drag=null;row.classList.remove('over');move(j,i)}};
+    row.append(im,info,controls);host.append(row)
+  });
+}
+function layout(items,mode){
+  const n=items.length, cols=mode==='across'?n:mode==='grid'?2:1, positions=[];
+  let W=0,Y=0;
+  for(let j=0;j<n;j+=cols){
+    let x=0,h=0;for(let k=j;k<Math.min(j+cols,n);k++){
+      const p=items[k];positions.push({p,x,y:Y});x+=p.w;h=Math.max(h,p.h);
+    }
+    W=Math.max(W,x);Y+=h;
+  }
+  return {w:W,h:Y,positions,mode};
+}
+function auto(items){
+  const n=items.length;
+  if(n<2)return 'across';
+  const aspect=items.reduce((s,p)=>s+Math.log(p.w/p.h),0)/n;
+  if(n===4 && Math.abs(aspect)<.39)return 'grid';
+  const sameWidth=items.every(p=>p.w===items[0].w), sameHeight=items.every(p=>p.h===items[0].h);
+  if(sameHeight&&!sameWidth)return 'across';
+  if(sameWidth&&!sameHeight)return 'down';
+  return aspect>0?'down':'across';
+}
+function paint(canvas,job,scale){
+  canvas.width=Math.max(1,Math.round(job.w*scale));canvas.height=Math.max(1,Math.round(job.h*scale));
+  const c=canvas.getContext('2d');if(!c)throw Error('浏览器无法分配画布。');
+  c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=scale!==1;
+  for(const {p,x,y} of job.positions)c.drawImage(p.img,x,y);
+}
+function render(){
+  list();const has=state.items.length>0;el('empty').hidden=has;el('preview').hidden=!has;
+  if(!has){state.layout=null;el('save').disabled=true;el('meta').textContent='';el('geometry').textContent='预览缩小不影响导出尺寸。';return}
+  const mode=el('layout').value==='auto'?auto(state.items):el('layout').value;
+  const plan=layout(state.items,mode);state.layout=plan;
+  el('meta').textContent=`${plan.w.toLocaleString()} × ${plan.h.toLocaleString()} px`;
+  const label={across:'横向',down:'纵向',grid:'每行两张'}[mode];
+  const area=state.items.reduce((a,p)=>a+p.w*p.h,0);
+  el('geometry').textContent=`当前：${label} · ${state.items.length} 张 · ${area<plan.w*plan.h?'尺寸不同，空白处保留透明':'边缘直接对齐'}`;
+  paint(el('preview'),plan,Math.min(1,1200/plan.w,1000/plan.h));el('save').disabled=state.busy;
+}
+el('layout').onchange=render;el('clear').onclick=()=>{if(!state.busy){revoke(state.items);state.items=[];status('');render()}};
+el('save').onclick=async()=>{
+  const j=state.layout;if(!j||state.busy)return;
+  if(j.w>32767||j.h>32767||j.w*j.h>80000000){status('画布超过此工具的 8,000 万像素或单边 32,767 像素保护上限。可改成网格或分批导出，不会自动缩图。',true);return}
+  setBusy(true);status('正在导出原像素 PNG…');let c;
+  try{
+    c=document.createElement('canvas');paint(c,j,1);
+    const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('浏览器无法编码这张大图。')),'image/png'));
+    const a=document.createElement('a'), url=URL.createObjectURL(blob);a.href=url;a.download=`stitched-${j.w}x${j.h}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status(`已生成 ${j.w} × ${j.h} PNG。`)
+  }catch(e){status(e.message,true)}finally{if(c){c.width=1;c.height=1}setBusy(false)}
+};
+</script></body></html>
