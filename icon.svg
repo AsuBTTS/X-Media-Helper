@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="X-Media Helper">
+<style>.tile{fill:#0f1419}.mark{fill:#fff}@media(prefers-color-scheme:dark){.tile{fill:#eff3f4}.mark{fill:#0f1419}}</style>
+<rect class="tile" width="48" height="48" rx="11"/>
+<path class="mark" fill-rule="evenodd" d="M10 9h9.5l8.1 11.1L37 9h3.5L29.3 22.4 41 39h-9.5l-9-12.5L12 39H8.4l12.4-14.8L10 9Zm5.3 2.8 17.6 24.4h2.8L18.1 11.8h-2.8Z"/>
+<path d="M8 24h9m17 0h6" stroke="#1d9bf0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
