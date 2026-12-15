@@ -21,7 +21,7 @@
 | 拼回一张图 | 导入帖子的分片，或拖入本地图片。拖动调整顺序，手机可点「上移」「下移」。竖长条并排时，布局选「横向」。 |
 | 拆分图片 | 点「拆分图片」，拖入本地图片，或粘贴图片直链或公开 X 帖子链接。有多张时先选一张。默认 **1 行 × 3 列**，最多 20 片。用行列输入框旁的 ▲ / ▼ 调数量，其他切法在下方。拖动预览里的分割线可以改变每片大小。分片依序编号，可逐张保存或打包。 |
 
-拼图和拆图不缩放，支持导出 PNG 或 JPEG。默认跟随系统主题，也能在右上角手动切换。仅支持公开 X 帖子，不支持私密帖、直播或外部播放器。GIF 转换最长 20 秒，长边最多 480 像素。
+拼图和拆图不缩放，支持导出 PNG 或 JPEG。主题默认跟随系统，界面语言默认跟随浏览器。可以在右上角手动切换中英文和浅深模式。仅支持公开 X 帖子，不支持私密帖、直播或外部播放器。GIF 转换最长 20 秒，长边最多 480 像素。
 
 若图片站点不允许跨站读取，先保存图片再拖进来。
 
@@ -39,7 +39,7 @@ Download original images, videos, and animated GIFs from public X posts. Stitch 
 | Stitch images | Import a post's images or drop in local files. Drag to reorder, or tap **上移** / **下移** (Move up / Move down) on mobile. Choose **横向** (Horizontal) to place vertical strips side by side. |
 | Split an image | Open **拆分图片** (Split images). Drop in a local image, or paste a direct image URL or a public X post URL. If several images are available, pick one. The default is **1 row × 3 columns**, with up to 20 tiles total. Use ▲ / ▼ next to the row and column fields, or pick a preset below. Drag the cut lines to resize the tiles. Download the numbered tiles individually or as a ZIP. |
 
-Stitching and splitting preserve pixel dimensions and support PNG and JPEG export. The tool follows your system theme by default; use the top-right button to switch manually. Private posts, live streams, and external players are unsupported. GIF conversion is limited to clips of up to 20 seconds and a maximum long edge of 480 pixels.
+Stitching and splitting preserve pixel dimensions and support PNG and JPEG export. The tool follows your system theme and browser language by default. The top-right controls let you switch between English and Chinese or change the theme. Private posts, live streams, and external players are unsupported. GIF conversion is limited to clips of up to 20 seconds and a maximum long edge of 480 pixels.
 
 If a site blocks cross-origin access, save the image first and then drop it into the tool.
 
