@@ -10,6 +10,9 @@
 .post-field{position:relative;flex:1 1 220px;min-width:0}.post-field input{width:100%;padding-right:46px}.post-field button{position:absolute;inset:0 1px 0 auto;width:42px;padding:0;border:0;background:transparent;font-size:22px;color:var(--muted)}.post-field button:hover{color:var(--accent)}#paste-post{white-space:nowrap}@media(max-width:520px){.post-field{flex-basis:calc(100% - 85px)}#import{width:100%}}
 .download-link{display:inline-block;color:var(--accent);padding:6px 0;text-underline-offset:.2em}#split-export-status:empty{display:none}#split-export-status.error{color:var(--error)}
 #movies{margin-top:12px}#movie-list{list-style:none;margin:0;padding:0}#movie-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding:8px 0;border-top:1px solid var(--edge)}#movie-list small{color:var(--muted);margin-left:8px}#movie-status:empty{display:none}.modes{flex-wrap:wrap}
+#split-link-panel{margin-bottom:15px}#split-link-panel h2{margin:0 0 8px}#split-link-panel .note{font-size:.875rem}#split-source-status.error{color:var(--error)}#split-source-status:empty{display:none}.split-choice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none}.split-choice-list button{width:100%;display:grid;gap:5px;text-align:center;background:var(--control);padding:6px;font-size:.875rem}.split-choice-list button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.split-choice-list img{display:block;width:100%;height:90px;object-fit:contain;background:var(--checker-a);border-radius:4px}.split-choice-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.split-choice-title{margin:10px 0 0}
+@media(max-width:520px){#split-import{width:100%}.split-choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#split-stage{position:relative}#split-cuts{position:absolute;inset:0;pointer-events:none}#split-cuts .cut{position:absolute;pointer-events:auto;padding:0;border:0;border-radius:0;touch-action:none;background:transparent;color:#fff}#split-cuts .cut-v{width:26px;transform:translateX(-50%);cursor:ew-resize}#split-cuts .cut-h{height:26px;transform:translateY(-50%);cursor:ns-resize}#split-cuts .cut:hover,#split-cuts .cut.is-dragging{background:#1d9bf03a}#split-cuts .cut::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#0076bb;box-shadow:0 0 0 1px #15202b}#split-cuts .cut:focus-visible{outline:2px solid #1d9bf0;outline-offset:-3px}#split-layout-status,#split-source-status,#split-status{white-space:pre-line}.split-help{display:grid;gap:4px;margin:8px 0 0}.split-help p{font-size:.875rem}.split-secondary{margin:12px 0 0}.split-secondary summary{cursor:pointer;font-size:.875rem;color:var(--muted)}
 </style>
 <script id="theme-init">(()=>{try{const t=localStorage.getItem('xmedia-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}})();</script></head>
 <body><main><header><div class="header-top"><div class="tag">X MEDIA / IMAGE TOOLS</div><button id="theme-toggle" class="theme-toggle" type="button" disabled aria-label="切换外观"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21.5 13.2A9.5 9.5 0 0 1 10.8 2.5a9.5 9.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg><span id="theme-label">深色</span></button></div><h1>𝕏-Media Helper</h1><p>下载 X 的原图、视频和动图，也能拼接或拆分图片。</p></header>
@@ -19,14 +22,15 @@
 <section id="movies" hidden><h2>视频与动图</h2><ul id="movie-list"></ul><p class="note">MP4 保留 X 提供的画质。X 动图本身是 MP4；转换为 GIF 时最长支持 20 秒，最长边不超过 480 像素。</p><p id="movie-status" role="status" class="note"></p><a id="movie-ready" class="download-link" hidden></a></section>
 <div class="tools"><aside><h2>图片顺序</h2><button id="drop" class="drop" type="button">拖入图片，或点这里选图</button><input id="files" type="file" accept="image/*" multiple hidden><ol id="tiles" class="tiles"></ol><p id="hint" class="note">把拆开的图片拖进来，或从上方导入推文。列表可拖动排序，手机可点上移、下移。</p><button id="clear" type="button" hidden style="margin-top:10px">清空</button></aside>
 <section><div class="bar"><label for="layout">布局</label><select id="layout"><option value="auto">自动</option><option value="across">横向</option><option value="down">纵向</option><option value="grid">每行两张</option></select><span id="meta" class="meta"></span></div><div class="stage"><p id="empty">等待图片</p><canvas id="preview" aria-label="拼接预览" hidden></canvas></div><div class="bar"><label for="stitch-format">格式</label><select id="stitch-format"><option id="original-option" value="original" hidden disabled>原文件</option><option value="png">PNG</option><option value="jpg">JPEG</option></select><button class="primary" id="save" disabled>下载原像素 PNG</button><span id="stitch-size" class="meta" aria-live="polite" hidden></span><p id="geometry" class="note">预览缩小不影响导出尺寸。</p></div></section></div></div>
-<div id="split-panel" hidden><div class="tools">
-<aside><h2>选择一张图片</h2><button id="split-drop" class="drop" type="button">拖入整张图片，或点这里选图</button><input id="split-file" type="file" accept="image/*" hidden>
-<p class="note">图片只在浏览器里处理。拆分不缩图；不能均分时，相邻分片的宽或高最多差 1 像素。</p>
-<div class="bar split-presets" id="split-presets" aria-label="常用切法" style="margin-top:12px"><button type="button" data-grid="1x2">左右两片</button><button type="button" data-grid="2x1">上下两片</button><button type="button" data-grid="2x2">四宫格</button></div>
+<div id="split-panel" hidden><section id="split-link-panel"><h2>从链接导入图片</h2><form id="split-source"><div class="post-field"><input id="split-post" aria-label="拆分用的图片链接" placeholder="粘贴图片直链或 X 帖子链接" inputmode="url" spellcheck="false" autocapitalize="none" required><button type="button" id="split-clear-post" aria-label="清空拆分链接" title="清空链接" hidden>×</button></div><button type="button" id="split-paste-post">粘贴</button><button id="split-import" class="primary" type="submit">读取图片</button></form><p id="split-source-status" class="note" role="status"></p><div id="split-choices" hidden><h3 id="split-choice-heading" class="split-choice-title">选择要拆的图片</h3><ol id="split-choice-list" class="split-choice-list" aria-labelledby="split-choice-heading"></ol></div></section><div class="tools">
+<aside><h2>选择一张图片</h2><button id="split-drop" class="drop" type="button">拖入整张图片，或点这里选图</button><input id="split-file" type="file" accept="image/*" multiple hidden>
+<div class="split-help"><p>默认按行列等分。</p><p>拖动预览里的分割线，可调整每片的大小。</p><p>导出保留原始像素，不缩放。</p><p>本地图片不会上传。</p></div>
 <div class="split-grid"><label>行 <input id="split-rows" type="number" min="1" max="8" value="1" inputmode="numeric"></label><label>列 <input id="split-cols" type="number" min="1" max="8" value="3" inputmode="numeric"></label></div>
+<details class="split-secondary"><summary>其他切法</summary><div class="bar split-presets" id="split-presets" aria-label="常用切法" style="margin-top:12px"><button type="button" data-grid="1x2">左右两片</button><button type="button" data-grid="2x1">上下两片</button><button type="button" data-grid="2x2">四宫格</button></div></details>
+<button id="split-equal" type="button" hidden style="margin-top:10px">恢复等分</button>
 <button id="split-clear" type="button" hidden style="margin-top:12px">移除图片</button>
 <p id="split-status" class="note" role="status"></p></aside>
-<section><div class="bar"><h2 style="margin:0">分片预览</h2><span id="split-dims" class="meta"></span></div><div class="stage"><p id="split-empty">等待整张图片</p><canvas id="split-preview" aria-label="带分割线的预览" hidden></canvas></div>
+<section><div class="bar"><h2 style="margin:0">分片预览</h2><span id="split-dims" class="meta"></span></div><div id="split-stage" class="stage"><p id="split-empty">等待整张图片</p><canvas id="split-preview" aria-label="带分割线的预览" hidden></canvas><div id="split-cuts" hidden></div></div>
 <div class="bar"><label for="split-format">格式</label><select id="split-format"><option value="png">PNG</option><option value="jpg">JPEG</option></select><button class="primary" id="split-save-all" type="button" disabled>下载全部 PNG</button><button id="split-save" type="button" disabled>打包下载 ZIP</button></div><p id="split-export-status" class="note" role="status"></p><a id="split-download-link" class="download-link" hidden>再次下载</a><p id="split-size" class="note" aria-live="polite" hidden></p><p id="split-layout-status" class="note" aria-live="polite"></p><ol id="split-results" class="split-results"></ol>
 </section></div></div></main>
 <script>
@@ -451,25 +455,110 @@ function switchTool(next,write=true){
  if(write)history.replaceState(null,'',location.pathname+location.search+(mode==='split'?'#split':''));
 }
 function splitStatus(message,error=false){el('split-status').textContent=message;el('split-status').classList.toggle('error',error);}
-function splitPreset(value){const [r,c]=value.split('x');el('split-rows').value=r;el('split-cols').value=c;renderSplit();}
+function splitPreset(value){split.grid=null;const [r,c]=value.split('x');el('split-rows').value=r;el('split-cols').value=c;renderSplit();}
 function splitBusy(value){
  split.busy=value;
- for(const id of ['split-drop','split-rows','split-cols','split-clear','split-format'])el(id).disabled=value;
- for(const b of document.querySelectorAll('#split-presets button, #split-results button'))b.disabled=value;
+ for(const id of ['split-drop','split-rows','split-cols','split-clear','split-format','split-equal','split-post','split-paste-post','split-clear-post','split-import'])el(id).disabled=value;
+ for(const b of document.querySelectorAll('#split-presets button, #split-results button, #split-choice-list button, #split-cuts button'))b.disabled=value;
  el('split-save').disabled=el('split-save-all').disabled=value||!split.pieces.length;
+}
+let splitChoices=[],splitThumbs=[],splitLinkRevision=0;
+function splitSourceStatus(message,error=false){
+ const out=el('split-source-status');out.textContent=message;out.classList.toggle('error',error);
+}
+function clearSplitChoices(){
+ for(const url of splitThumbs)URL.revokeObjectURL(url);
+ splitChoices=[];splitThumbs=[];
+ el('split-choice-list').replaceChildren();el('split-choices').hidden=true;
+}
+function showSplitChoices(items){
+ clearSplitChoices();splitChoices=items;
+ const list=el('split-choice-list');
+ for(const [i,item] of items.entries()){
+  const row=document.createElement('li'),button=document.createElement('button'),thumb=document.createElement('img'),caption=document.createElement('span');
+  button.type='button';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','选择第 '+(i+1)+' 张：'+item.name);button.title=item.name;
+  thumb.alt='';thumb.loading='lazy';thumb.referrerPolicy='no-referrer';
+  if(item.file){thumb.src=URL.createObjectURL(item.file);splitThumbs.push(thumb.src)}
+  else{const url=new URL(item.url);url.searchParams.set('name','small');thumb.src=url.href}
+  caption.textContent=(i+1)+'. '+item.name;
+  button.append(thumb,caption);row.append(button);list.append(row);button.onclick=()=>pickSplitChoice(i);
+ }
+ el('split-choices').hidden=false;
+}
+async function activateSplitImage(item){
+ const blob=item.file||(item.external?await fetchExternalSplitImage(item.url):await fetchImage(item.url));
+ const image=await load(blob,item.name);
+ if(split.image)revoke([split.image]);
+ split.image=image;
+ splitStatus('已读取 '+image.name+'。');renderSplit();
+}
+async function pickSplitChoice(index){
+ const item=splitChoices[index];if(split.busy||!item)return;
+ splitBusy(true);splitSourceStatus('正在加载第 '+(index+1)+' 张原图…');
+ try{
+  await activateSplitImage(item);
+  for(const [i,button] of [...el('split-choice-list').querySelectorAll('button')].entries())button.setAttribute('aria-pressed',String(i===index));
+  splitSourceStatus('已选第 '+(index+1)+' 张，可点击其他缩略图更换。');
+ }catch(e){splitSourceStatus(e.message+'\n当前图片未替换。',true)}
+ finally{splitBusy(false)}
 }
 async function addSplit(files){
  if(split.busy||!files.length)return;
+ clearSplitChoices();splitSourceStatus('');
+ const items=files.map(file=>({file,name:file.name}));
+ if(items.length>1){showSplitChoices(items);splitSourceStatus('找到 '+items.length+' 张本地图，请选一张。');return}
  splitBusy(true);splitStatus('正在读取图片…');
- try{
-  const image=await load(files[0],files[0].name);
-  if(split.image)revoke([split.image]);
-  split.image=image;
-  splitStatus('已读取 '+image.name+(files.length>1?'；分片一次使用一张图，本次仅使用第一张。':'。'));
-  renderSplit();
- }catch(e){splitStatus(e.message,true)}
+ try{await activateSplitImage(items[0])}
+ catch(e){splitStatus(e.message,true)}
  finally{splitBusy(false)}
 }
+el('split-post').oninput=()=>{splitLinkRevision++;el('split-clear-post').hidden=!el('split-post').value};
+el('split-clear-post').onclick=()=>{el('split-post').value='';el('split-post').oninput();clearSplitChoices();splitSourceStatus('');el('split-post').focus()};
+el('split-paste-post').onclick=async()=>{
+ const rev=++splitLinkRevision;
+ try{
+  const value=(await navigator.clipboard.readText()).trim();
+  if(rev!==splitLinkRevision||split.busy)return;
+  if(value){el('split-post').value=value;el('split-post').oninput();splitSourceStatus('')}
+  else splitSourceStatus('剪贴板没有文本，可直接在输入框粘贴。');
+ }catch{if(rev===splitLinkRevision&&!split.busy)splitSourceStatus('浏览器未允许读取剪贴板，请长按输入框粘贴。')}
+ if(!split.busy)el('split-post').focus();
+};
+function externalSplitURL(raw){
+ try{const u=new URL(raw.trim());if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return null;return u}catch{return null}
+}
+function externalSplitName(url){
+ try{return decodeURIComponent(url.pathname.split('/').pop()).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,100)||'网络图片'}catch{return '网络图片'}
+}
+async function fetchExternalSplitImage(url){
+ const u=externalSplitURL(url);if(!u)throw Error('请输入 HTTP 或 HTTPS 图片链接。');
+ if(u.protocol==='http:'&&typeof location!=='undefined'&&location.protocol==='https:')throw Error('网页无法读取未加密的 HTTP 图片。请使用 HTTPS 链接，或保存后上传。');
+ let r;
+ try{r=await fetch(u.href,{mode:'cors',credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)})}
+ catch{throw Error('无法从这个地址读取图片。若网站禁止跨站访问，请先保存图片再拖入。')}
+ if(!r.ok)throw Error('图片地址暂时不可用（HTTP '+r.status+'）。');
+ const type=r.headers.get('content-type')||'';
+ if(!/^image\//i.test(type)&&!/^application\/octet-stream\b/i.test(type))throw Error('该 URL 没返回图片。请粘贴图片直链，而不是网页地址。');
+ return r.blob();
+}
+el('split-source').onsubmit=async e=>{
+ e.preventDefault();if(split.busy)return;
+ splitLinkRevision++;clearSplitChoices();splitBusy(true);splitSourceStatus('正在读取帖子图片…');
+ try{
+  const raw=el('split-post').value,u=externalSplitURL(raw);
+  if(!u)throw Error('请输入图片直链或公开 X 帖子链接。');
+  if(!postId(raw)){
+   await activateSplitImage({url:u.href,name:externalSplitName(u),external:!/^https:\/\/pbs\.twimg\.com$/.test(u.origin)});
+   splitSourceStatus('已载入链接图片。');return;
+  }
+  const {id,photos}=await fetchPost(raw);
+  if(!photos.length)throw Error('这条帖子没有可拆分的图片。');
+  const choices=photos.map((url,i)=>({url,name:'x-'+id+'_'+String(i+1).padStart(2,'0')}));
+  if(choices.length===1){await activateSplitImage(choices[0]);splitSourceStatus('已载入帖子原图。');}
+  else{showSplitChoices(choices);splitSourceStatus('找到 '+choices.length+' 张图，请选一张。');}
+ }catch(e){splitSourceStatus(e.message+'\n当前图片未替换。',true)}
+ finally{splitBusy(false)}
+};
 function paintSlice(c,p,rect,fmt){
  const {x,y,w,h}=rect;
  if(!fitsCanvas(w,h))throw Error('有分片超过浏览器保护尺寸，请增加行列数，不会自动缩小原图。');
@@ -498,37 +587,130 @@ function offerSplitDownload(blob,name,label){
  link.href=readySplitUrl;link.download=name;link.textContent=label;link.hidden=false;
  link.click();
 }
+function gridFromImage(p,rows,cols){
+ const items=splitRects(p.w,p.h,rows,cols);
+ const xs=items.slice(0,cols).map(t=>t.x).concat(p.w);
+ const ys=items.filter(t=>t.col===0).map(t=>t.y).concat(p.h);
+ return {id:p.id,rows,cols,xs,ys};
+}
+function tilesFromGrid(grid){
+ const pieces=[];
+ for(let row=0;row<grid.rows;row++)for(let col=0;col<grid.cols;col++){
+  const x=grid.xs[col],y=grid.ys[row];
+  pieces.push({x,y,w:grid.xs[col+1]-x,h:grid.ys[row+1]-y,row,col});
+ }
+ return pieces;
+}
+function moveCut(grid,key,index,value){
+ const a=grid[key];
+ if(!a||index<1||index>=a.length-1||!Number.isFinite(value))return false;
+ const next=Math.min(a[index+1]-1,Math.max(a[index-1]+1,Math.round(value)));
+ if(next===a[index])return false;
+ a[index]=next;return true;
+}
+function drawSplitPreview(p,pieces){
+ const c=el('split-preview'),g=c.getContext('2d');if(!g)return;
+ g.drawImage(p.img,0,0,c.width,c.height);
+ const rows=split.grid?.rows||1,cols=split.grid?.cols||1;
+ const size=Math.max(7,Math.min(17,.15*Math.min(c.width/cols,c.height/rows)));
+ g.textBaseline='middle';g.font='700 '+size+'px system-ui';
+ for(const [i,rect] of pieces.entries()){
+  const x=rect.x*c.width/p.w,y=rect.y*c.height/p.h,w=rect.w*c.width/p.w,h=rect.h*c.height/p.h;
+  g.strokeStyle='#151718';g.lineWidth=3;g.strokeRect(x,y,w,h);
+  g.strokeStyle='#1d9bf0';g.lineWidth=1;g.strokeRect(x,y,w,h);
+  if(w>=20&&h>=20){g.fillStyle='#151718e8';g.fillRect(x+3,y+3,size*1.95,size+7);g.fillStyle='#fff';g.fillText(String(i+1),x+6,y+7+size*.38);}
+ }
+}
+function sharedCutFrame(){
+ const c=el('split-preview'),r=c.getBoundingClientRect(),stage=el('split-stage').getBoundingClientRect();
+ const scale=Math.min(r.width/c.width,r.height/c.height);
+ if(!Number.isFinite(scale)||scale<=0)return null;
+ const w=c.width*scale,h=c.height*scale,left=r.left+(r.width-w)/2,top=r.top+(r.height-h)/2;
+ return {w,h,left,top,x:left-stage.left,y:top-stage.top};
+}
+let cutButtons=[],activeCut=null;
+function positionCutButtons(){
+ if(!cutButtons.length||!split.grid)return;
+ const frame=sharedCutFrame();if(!frame)return;
+ for(const {b,key,index} of cutButtons){
+  const values=split.grid[key],f=values[index]/values.at(-1);
+  b.setAttribute('aria-valuemin',String(values[index-1]+1));
+  b.setAttribute('aria-valuemax',String(values[index+1]-1));
+  b.setAttribute('aria-valuenow',String(values[index]));
+  b.setAttribute('aria-valuetext',values[index]+' 像素');
+  if(key==='xs'){
+   b.style.left=frame.x+f*frame.w+'px';b.style.top=frame.y+'px';b.style.height=frame.h+'px';
+  }else{
+   b.style.left=frame.x+'px';b.style.top=frame.y+f*frame.h+'px';b.style.width=frame.w+'px';
+  }
+ }
+}
+function syncCutButtons(){
+ const layer=el('split-cuts'),grid=split.grid;
+ const tag=grid?grid.id+':'+grid.rows+':'+grid.cols:'none';
+ if(!grid){layer.hidden=true;layer.replaceChildren();cutButtons=[];layer.cutTag=tag;return;}
+ if(layer.cutTag!==tag){
+  layer.replaceChildren();cutButtons=[];layer.cutTag=tag;
+  for(const key of ['xs','ys'])for(let index=1;index<grid[key].length-1;index++){
+   const b=document.createElement('button'),vertical=key==='xs';
+   b.type='button';b.className='cut '+(vertical?'cut-v':'cut-h');b.setAttribute('role','slider');
+   b.setAttribute('aria-orientation',vertical?'horizontal':'vertical');
+   b.setAttribute('aria-label','第 '+index+' 条'+(vertical?'竖':'横')+'分割线');
+   b.disabled=split.busy;
+   b.onpointerdown=e=>{
+    if(split.busy||activeCut||e.button!==0)return;
+    b.setPointerCapture(e.pointerId);activeCut={id:e.pointerId,key,index};b.classList.add('is-dragging');
+    el('split-save-all').disabled=el('split-save').disabled=true;
+    for(const out of el('split-results').querySelectorAll('button'))out.disabled=true;
+   };
+   b.onpointermove=e=>{
+    if(activeCut?.id!==e.pointerId||activeCut.key!==key||activeCut.index!==index)return;
+    const frame=sharedCutFrame(),values=split.grid[key];if(!frame)return;
+    const value=vertical?(e.clientX-frame.left)*values.at(-1)/frame.w:(e.clientY-frame.top)*values.at(-1)/frame.h;
+    if(moveCut(split.grid,key,index,value)){drawSplitPreview(split.image,tilesFromGrid(split.grid));positionCutButtons();}
+   };
+   const release=e=>{if(activeCut?.id!==e.pointerId||activeCut.key!==key||activeCut.index!==index)return;activeCut=null;b.classList.remove('is-dragging');renderSplit();};
+   b.onpointerup=release;b.onpointercancel=release;b.onlostpointercapture=release;
+   b.onkeydown=e=>{
+    if(split.busy||activeCut)return;
+    const dir={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+    if(!dir&&!['Home','End'].includes(e.key))return;
+    e.preventDefault();const a=split.grid[key],n=e.key==='Home'?a[index-1]+1:e.key==='End'?a[index+1]-1:a[index]+dir*(e.shiftKey?10:1);
+    if(moveCut(split.grid,key,index,n))renderSplit();
+   };
+   cutButtons.push({b,key,index});layer.append(b);
+  }
+ }
+ layer.hidden=!cutButtons.length;
+ positionCutButtons();
+}
 function renderSplit(){
  clearReadySplit();
  const fmt=format('split-format');
  syncBulkLabel(fmt);
  const p=split.image,c=el('split-preview'),host=el('split-results');
  host.replaceChildren();split.pieces=[];sizePreview('split-size',null);
- el('split-empty').hidden=!!p;c.hidden=!p;el('split-clear').hidden=!p;el('split-save').disabled=el('split-save-all').disabled=true;
+ el('split-empty').hidden=!!p;c.hidden=!p;el('split-clear').hidden=!p;el('split-equal').hidden=true;el('split-save').disabled=el('split-save-all').disabled=true;
  el('split-dims').textContent=p?p.w+' × '+p.h+' px':'';
  el('split-layout-status').textContent='';
- if(!p){c.width=c.height=1;return}
+ if(!p){split.grid=null;syncCutButtons();c.width=c.height=1;return}
  const scale=Math.min(1,1150/p.w,1000/p.h);
  c.width=Math.max(1,Math.round(p.w*scale));c.height=Math.max(1,Math.round(p.h*scale));
- const g=c.getContext('2d');if(!g){splitStatus('浏览器无法绘制预览。',true);return;}
- g.drawImage(p.img,0,0,c.width,c.height);
  const rows=Number(el('split-rows').value),cols=Number(el('split-cols').value);
- try{split.pieces=splitRects(p.w,p.h,rows,cols)}catch(e){el('split-layout-status').textContent=e.message;return;}
- const size=Math.max(7,Math.min(17,.15*Math.min(c.width/cols,c.height/rows)));
- g.textBaseline='middle';g.font='700 '+size+'px system-ui';
+ try{
+  if(!split.grid||split.grid.id!==p.id||split.grid.rows!==rows||split.grid.cols!==cols)split.grid=gridFromImage(p,rows,cols);
+  split.pieces=tilesFromGrid(split.grid);
+ }catch(e){split.grid=null;syncCutButtons();drawSplitPreview(p,[]);el('split-layout-status').textContent=e.message;return;}
+ el('split-equal').hidden=false;drawSplitPreview(p,split.pieces);syncCutButtons();
  const sizeLabels=[];
  for(const [i,rect] of split.pieces.entries()){
-  const x=rect.x*c.width/p.w,y=rect.y*c.height/p.h,w=rect.w*c.width/p.w,h=rect.h*c.height/p.h;
-  g.strokeStyle='#151718';g.lineWidth=3;g.strokeRect(x,y,w,h);
-  g.strokeStyle='#e3fa8c';g.lineWidth=1;g.strokeRect(x,y,w,h);
-  if(w>=20&&h>=20){g.fillStyle='#151718e8';g.fillRect(x+3,y+3,size*1.95,size+7);g.fillStyle='#e3fa8c';g.fillText(String(i+1),x+6,y+7+size*.38);}
   const li=document.createElement('li'), label=document.createElement('span');
   label.textContent='第 '+(i+1)+' 片 · '+rect.w+' × '+rect.h+' px';
   const amount=document.createElement('small');label.append(amount);sizeLabels.push(amount);
-   li.append(label,btn('下载 '+fmt.label,'下载第 '+(i+1)+' 片 '+fmt.label,()=>exportSplit('one',i),split.busy));
+  li.append(label,btn('下载 '+fmt.label,'下载第 '+(i+1)+' 片 '+fmt.label,()=>exportSplit('one',i),split.busy));
   host.append(li);
  }
- el('split-layout-status').textContent='共 '+split.pieces.length+' 片，顺序从左到右、从上到下。分割线和编号不会出现在导出图里。'+(fmt.ext==='jpg'?' JPEG 的透明区域填白。':'');
+ el('split-layout-status').textContent='共 '+split.pieces.length+' 片，顺序从左到右、从上到下。\n分割线和编号不会出现在导出图里。'+(fmt.ext==='jpg'?'\nJPEG 的透明区域填白。':'');
  el('split-save').disabled=el('split-save-all').disabled=split.busy;
  const pieces=split.pieces;
  sizePreview('split-size',async(canvas,out,current)=>{
@@ -546,7 +728,7 @@ function renderSplit(){
  });
 }
 async function exportSplit(kind,index){
- if(split.busy||!split.image||!split.pieces.length)return;
+ if(split.busy||activeCut||!split.image||!split.pieces.length)return;
  const fmt=format('split-format'),p=split.image,pieces=split.pieces,entries=[];let total=0;
  const wanted=kind==='one'?[index]:pieces.map((_,i)=>i);
  clearReadySplit();splitBusy(true);const c=document.createElement('canvas');
@@ -606,11 +788,13 @@ el('split-drop').ondragover=e=>{if(e.dataTransfer.types.includes('Files')){e.pre
 el('split-drop').ondragleave=()=>el('split-drop').classList.remove('over');
 el('split-presets').onclick=e=>{const preset=e.target.closest('button[data-grid]');if(preset&&!split.busy)splitPreset(preset.dataset.grid);};
 el('split-rows').oninput=renderSplit;el('split-cols').oninput=renderSplit;
-el('split-clear').onclick=()=>{if(!split.busy&&split.image){revoke([split.image]);split.image=null;splitStatus('');renderSplit();}};
+el('split-clear').onclick=()=>{if(!split.busy&&split.image){revoke([split.image]);split.image=null;for(const button of el('split-choice-list').querySelectorAll('button'))button.setAttribute('aria-pressed','false');splitStatus('');renderSplit();}};
 el('split-save').onclick=()=>exportSplit('zip');
 el('split-save-all').onclick=()=>exportSplit('all');
 syncBulkLabel(formats.png);
 el('split-format').onchange=renderSplit;
+el('split-equal').onclick=()=>{if(!split.busy&&!activeCut){split.grid=null;renderSplit();}};
+if(typeof ResizeObserver==='function')new ResizeObserver(positionCutButtons).observe(el('split-stage'));
 if(typeof location!=='undefined'){
  switchTool(location.hash==='#split'?'split':'stitch',false);
  window.addEventListener('hashchange',()=>switchTool(location.hash==='#split'?'split':'stitch',false));
