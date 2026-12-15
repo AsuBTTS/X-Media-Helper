@@ -23,7 +23,7 @@
 <aside><h2>选择一张图片</h2><button id="split-drop" class="drop" type="button">拖入整张图片，或点这里选图</button><input id="split-file" type="file" accept="image/*" hidden>
 <p class="note">图片只在浏览器里处理。拆分不缩图；不能均分时，相邻分片的宽或高最多差 1 像素。</p>
 <div class="bar split-presets" id="split-presets" aria-label="常用切法" style="margin-top:12px"><button type="button" data-grid="1x2">左右两片</button><button type="button" data-grid="2x1">上下两片</button><button type="button" data-grid="2x2">四宫格</button></div>
-<div class="split-grid"><label>行 <input id="split-rows" type="number" min="1" max="8" value="1" inputmode="numeric"></label><label>列 <input id="split-cols" type="number" min="1" max="8" value="2" inputmode="numeric"></label></div>
+<div class="split-grid"><label>行 <input id="split-rows" type="number" min="1" max="8" value="1" inputmode="numeric"></label><label>列 <input id="split-cols" type="number" min="1" max="8" value="3" inputmode="numeric"></label></div>
 <button id="split-clear" type="button" hidden style="margin-top:12px">移除图片</button>
 <p id="split-status" class="note" role="status"></p></aside>
 <section><div class="bar"><h2 style="margin:0">分片预览</h2><span id="split-dims" class="meta"></span></div><div class="stage"><p id="split-empty">等待整张图片</p><canvas id="split-preview" aria-label="带分割线的预览" hidden></canvas></div>
