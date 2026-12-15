@@ -13,9 +13,21 @@
 #split-link-panel{margin-bottom:15px}#split-link-panel h2{margin:0 0 8px}#split-link-panel .note{font-size:.875rem}#split-source-status.error{color:var(--error)}#split-source-status:empty{display:none}.split-choice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none}.split-choice-list button{width:100%;display:grid;gap:5px;text-align:center;background:var(--control);padding:6px;font-size:.875rem}.split-choice-list button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.split-choice-list img{display:block;width:100%;height:90px;object-fit:contain;background:var(--checker-a);border-radius:4px}.split-choice-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.split-choice-title{margin:10px 0 0}
 @media(max-width:520px){.split-choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #split-stage{position:relative}#split-cuts{position:absolute;inset:0;pointer-events:none}#split-cuts .cut{position:absolute;pointer-events:auto;padding:0;border:0;border-radius:0;touch-action:none;background:transparent;color:#fff}#split-cuts .cut-v{width:26px;transform:translateX(-50%);cursor:ew-resize}#split-cuts .cut-h{height:26px;transform:translateY(-50%);cursor:ns-resize}#split-cuts .cut:hover,#split-cuts .cut.is-dragging{background:#1d9bf03a}#split-cuts .cut::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#0076bb;box-shadow:0 0 0 1px #15202b}#split-cuts .cut:focus-visible{outline:2px solid #1d9bf0;outline-offset:-3px}#split-layout-status,#split-source-status,#split-status{white-space:pre-line}.split-help{display:grid;gap:4px;margin:8px 0 0}.split-help p{font-size:.875rem}.split-secondary{margin:12px 0 0}.split-secondary summary{cursor:pointer;font-size:.875rem;color:var(--muted)}
-.step-field{display:flex;align-items:center;gap:6px}.number-stepper{display:inline-flex;align-items:stretch;border:1px solid var(--edge);border-radius:8px;background:var(--control)}.split-grid .number-stepper input{min-width:0;width:49px;padding:4px 6px;text-align:center;appearance:textfield;-moz-appearance:textfield;border:0;border-radius:7px 0 0 7px}.number-stepper input::-webkit-outer-spin-button,.number-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.number-arrows{display:grid;grid-template-rows:1fr 1fr;border-left:1px solid var(--edge)}.number-arrows button{display:grid;place-items:center;width:30px;min-height:21px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink)}.number-arrows button+button{border-top:1px solid var(--edge)}.number-arrows button:enabled:hover{background:var(--drag);color:var(--accent)}.number-arrows button:disabled{opacity:.24}.number-arrows span{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid currentColor}.number-arrows button+button span{border-bottom:0;border-top:5px solid currentColor}.split-secondary .note{margin:0 0 5px}.split-limit{font-size:.875rem}.action-label{display:inline-flex;align-items:center;justify-content:center;gap:6px}.action-svg{width:16px;height:16px;flex:none;vertical-align:middle}.post-field .action-icon-only{display:grid;place-items:center}.post-field .action-icon-only[hidden]{display:none!important}@media(max-width:520px){#source,#split-source{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:stretch;gap:8px}#source .post-field,#split-source .post-field{grid-area:1/1;min-width:0}#source .post-field input,#split-source .post-field input{height:100%;min-width:0}#paste-post,#split-paste-post{grid-area:1/2;white-space:nowrap}#import,#split-import{grid-column:1/-1;grid-row:2;width:100%}}.format-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0 12px}.format-picker>span{font-size:.875rem;color:var(--muted)}.format-options{display:flex;flex-wrap:wrap;gap:6px}.format-options button{min-height:37px;padding:5px 12px;font-size:.875rem}.format-options button[aria-pressed="true"]{background:var(--solid);color:var(--inverse);border-color:var(--solid);font-weight:650}.format-options button:disabled{cursor:not-allowed}</style>
+.step-field{display:flex;align-items:center;gap:6px}.number-stepper{display:inline-flex;align-items:stretch;border:1px solid var(--edge);border-radius:8px;background:var(--control)}.split-grid .number-stepper input{min-width:0;width:49px;padding:4px 6px;text-align:center;appearance:textfield;-moz-appearance:textfield;border:0;border-radius:7px 0 0 7px}.number-stepper input::-webkit-outer-spin-button,.number-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.number-arrows{display:grid;grid-template-rows:1fr 1fr;border-left:1px solid var(--edge)}.number-arrows button{display:grid;place-items:center;width:30px;min-height:21px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink)}.number-arrows button+button{border-top:1px solid var(--edge)}.number-arrows button:enabled:hover{background:var(--drag);color:var(--accent)}.number-arrows button:disabled{opacity:.24}.number-arrows span{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid currentColor}.number-arrows button+button span{border-bottom:0;border-top:5px solid currentColor}.split-secondary .note{margin:0 0 5px}.split-limit{font-size:.875rem}.action-label{display:inline-flex;align-items:center;justify-content:center;gap:6px}.action-svg{width:16px;height:16px;flex:none;vertical-align:middle}.post-field .action-icon-only{display:grid;place-items:center}.post-field .action-icon-only[hidden]{display:none!important}@media(max-width:520px){#source,#split-source{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:stretch;gap:8px}#source .post-field,#split-source .post-field{grid-area:1/1;min-width:0}#source .post-field input,#split-source .post-field input{height:100%;min-width:0}#paste-post,#split-paste-post{grid-area:1/2;white-space:nowrap}#import,#split-import{grid-column:1/-1;grid-row:2;width:100%}}.format-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0 12px}.format-picker>span{font-size:.875rem;color:var(--muted)}.format-options{display:flex;flex-wrap:wrap;gap:6px}.format-options button{min-height:37px;padding:5px 12px;font-size:.875rem}.format-options button[aria-pressed="true"]{background:var(--solid);color:var(--inverse);border-color:var(--solid);font-weight:650}.format-options button:disabled{cursor:not-allowed}.header-controls{display:flex;gap:6px;align-items:center}.language-toggle{border-radius:999px;min-height:38px;padding:5px 10px;font-size:.875rem;white-space:nowrap}@media(max-width:375px){.header-top .tag{letter-spacing:.11em}.header-controls{gap:4px}.language-toggle{padding:5px 8px}}</style>
+<script id="language-init">(()=>{
+ let picked;
+ try{
+  const u=new URL(location.href);
+  const override=u.searchParams.get('lang');
+  picked=/^(zh|en)$/.test(override)?override:localStorage.getItem('xmedia-language');
+ }catch{}
+ const supported=(navigator.languages?.length?navigator.languages:[navigator.language]).find(x=>/^(zh|en)(-|$)/i.test(x||''));
+ const locale=/^(zh|en)$/.test(picked)?picked:/^zh(-|$)/i.test(supported||'')?'zh':'en';
+ document.documentElement.dataset.language=locale;
+ document.documentElement.lang=locale==='zh'?'zh-CN':'en';
+})();</script>
 <script id="theme-init">(()=>{try{const t=localStorage.getItem('xmedia-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}})();</script></head>
-<body><main><header><div class="header-top"><div class="tag">X MEDIA / IMAGE TOOLS</div><button id="theme-toggle" class="theme-toggle" type="button" disabled aria-label="切换外观"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21.5 13.2A9.5 9.5 0 0 1 10.8 2.5a9.5 9.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg><span id="theme-label">深色</span></button></div><h1>𝕏-Media Helper</h1><p>下载 X 的原图、视频和动图，也能拼接或拆分图片。</p></header>
+<body><main><header><div class="header-top"><div class="tag">X MEDIA / IMAGE TOOLS</div><div class="header-controls"><button class="language-toggle" id="language-toggle" type="button">EN</button><button id="theme-toggle" class="theme-toggle" type="button" disabled aria-label="切换外观"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21.5 13.2A9.5 9.5 0 0 1 10.8 2.5a9.5 9.5 0 1 0 10.7 10.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg><span id="theme-label">深色</span></button></div></div><h1>𝕏-Media Helper</h1><p>下载 X 的原图、视频和动图，也能拼接或拆分图片。</p></header>
 <nav class="modes" aria-label="工具入口"><button id="mode-stitch" type="button" aria-controls="stitch-panel" aria-pressed="true">下载与拼接</button><button id="mode-split" type="button" aria-controls="split-panel" aria-pressed="false">拆分图片</button></nav>
 <div id="stitch-panel">
 <section><form id="source"><div class="post-field"><input id="post" aria-label="X 帖子链接" placeholder="粘贴 x.com 或 twitter.com 帖子链接" inputmode="url" spellcheck="false" autocapitalize="none" required><button type="button" id="clear-post" aria-label="清空链接" title="清空链接" hidden>×</button></div><button type="button" id="paste-post">粘贴</button><button id="import" class="primary">读取媒体</button></form><p class="note">支持公开 X 帖子。原图按发帖顺序导入，单张可直接下载。拖入的本地图不会上传。</p><div id="status" role="status" aria-live="polite"></div></section>
@@ -36,12 +48,52 @@
 </section></div></div></main>
 <script>
 'use strict';
+// English UI copy. Chinese strings remain alongside their call sites.
+const englishMessages={"浅色":"Light","深色":"Dark","切换到":"Switch to ","模式":" mode","计算文件大小…":"Calculating file size…","暂无法预估文件大小":"File size is unavailable"," 字节":" bytes","无法预估文件大小":"Could not calculate file size","请粘贴公开 X / Twitter 帖子的完整链接。":"Paste the full URL of a public X / Twitter post.","浏览器连不上 FxEmbed。检查网络，或下载原图后手动选图。":"Could not reach FxEmbed. Check your connection, or save the original images and add them manually.","FxEmbed 没找到这条帖子。请确认它可公开访问。":"FxEmbed could not find the post. Make sure it is public.","FxEmbed 暂时无法读取该帖（HTTP ":"FxEmbed could not load the post (HTTP ","该帖没有可下载的原图或 MP4。直播和外部播放器不支持。":"This post has no downloadable image or MP4. Live streams and external players are not supported.","X 未返回 MP4 文件。":"X did not return an MP4 file.","视频超过站内处理上限，请打开 X 原文件保存。":"This video exceeds the tool's size limit. Open the original file on X to save it.","X 返回了不完整的视频文件。":"X returned an incomplete video file.","浏览器无法解码该动图的视频源。":"Your browser could not decode the source video for this animation.","读取动图帧超时，请改用原始 MP4。":"Reading animation frames timed out. Download the original MP4 instead.","无法确定动图长度或尺寸，请改用 MP4。":"Could not determine the animation size or duration. Download the MP4 instead.","浏览器只转换 20 秒以内的动图。可下载完整 MP4。":"Your browser can convert GIFs up to 20 seconds long. The complete MP4 is still available.","X 动图":"X GIF","X 视频":"X video","打开 X 原文件":"Open original file","正在读取 X 原文件…":"Loading original file…","正在转换 GIF：%1 / %2 帧…":"Converting GIF: %1 / %2 frames…","下载 %1（%2）":"Download %1 (%2)","文件已就绪。浏览器没自动保存时，可以点下面的链接。":"Your file is ready. If the download did not start, use the link below.","浏览器无法读取 X 原文件。":"Your browser could not read the original file from X."," 也可以试试「打开 X 原文件」。":" You can also try “Open original file.”","下载 MP4":"Download MP4","下载原始 MP4":"Download original MP4","下载 GIF":"Download GIF","将 X 动图转换为 GIF":"Convert the X animation to GIF","X 原图下载失败（HTTP ":"Could not download the original from X (HTTP ","），未使用缩略图。":"). No thumbnail was substituted.","X 没有返回图片。":"X did not return an image.","无法解码图片：":"Could not decode image: ","已加入 %1 张；%2":"Added %1 image(s); %2","已加入 %1 张。":"Added %1 image(s).","剪贴板没有文本，可直接在输入框粘贴。":"Clipboard is empty. You can paste directly into the field.","浏览器未允许读取剪贴板。请长按输入框粘贴，或用 Ctrl/⌘ + V。":"Clipboard access was blocked. Long-press the field to paste, or use Ctrl/⌘ + V.","正在读取帖子媒体…":"Loading media from this post…","已找到 %1 个视频或动图。":"Found %1 video or GIF file(s).","正在加载原图 %1 / %2…":"Loading original image %1 of %2…","帖子图 %1":"Post image %1","第 %1 张：%2":"Image %1: %2","已导入单张原图，可直接下载。":"Original image loaded. You can download it directly.","已按贴文顺序导入 %1 张原图。":"Imported %1 original images in post order."," 现有图片未替换。":" Existing images were not replaced.","下载":"Download","上移":"Move up","上移第 ":"Move up image "," 张":"","下移":"Move down","下移第 ":"Move down image ","删除第 ":"Remove image ","浏览器无法分配画布。":"Your browser could not create the canvas.","下载原文件":"Download original file","下载原像素 ":"Download full-size ","预览缩小不影响导出尺寸。":"The smaller preview does not affect export size.","横向":"Horizontal","纵向":"Vertical","每行两张":"Two per row","单张图片，无需拼接。":"One image. No stitching needed.","当前：%1 · %2 张 · %3":"%1 layout · %2 image(s) · %3","尺寸不同，空白处":"Uneven image sizes. Empty space is ","填白":"white","保留透明":"transparent","边缘直接对齐":"edges aligned","已发起原文件下载。":"Original file download started.","画布超过此工具的 8,000 万像素或单边 32,767 像素保护上限。可改成网格或分批导出，不会自动缩图。":"The canvas exceeds 80 million pixels or 32,767 pixels on one side. Try a grid or export in smaller batches. Images will not be resized automatically.","正在导出原像素 ":"Exporting full-size ","浏览器无法以 ":"Your browser could not encode this large image as "," 编码这张大图。":".","已生成 %1 × %2 %3。":"Created %1 × %2 %3.","请设置 2 到 20 片。行列数不能超过图片对应的像素数。":"Choose 2 to 20 tiles. Row and column counts cannot exceed the image's pixel dimensions.","选择第 ":"Select image "," 张：":": ","已读取 ":"Loaded ","正在加载第 ":"Loading original image "," 张原图…":"…","已选第 ":"Selected image "," 张，可点击其他缩略图更换。":". Pick another thumbnail to switch.","\n当前图片未替换。":"\nThe current image was not replaced.","找到 ":"Found "," 张本地图，请选一张。":" local images. Choose one.","正在读取图片…":"Loading image…","浏览器未允许读取剪贴板，请长按输入框粘贴。":"Clipboard access was blocked. Long-press the field to paste.","网络图片":"Image from link","请输入 HTTP 或 HTTPS 图片链接。":"Enter an HTTP or HTTPS image URL.","网页无法读取未加密的 HTTP 图片。请使用 HTTPS 链接，或保存后上传。":"Insecure HTTP images cannot be imported here. Use an HTTPS link or save and upload the image.","无法从这个地址读取图片。若网站禁止跨站访问，请先保存图片再拖入。":"Could not load an image from this URL. If the site blocks cross-origin requests, save the image and drop it into the tool.","图片地址暂时不可用（HTTP ":"Image URL is unavailable (HTTP ","该 URL 没返回图片。请粘贴图片直链，而不是网页地址。":"This URL did not return an image. Paste a direct image URL rather than a web page.","正在读取帖子图片…":"Loading images from this post…","请输入图片直链或公开 X 帖子链接。":"Enter a direct image URL or a public X post URL.","已载入链接图片。":"Image loaded from link.","这条帖子没有可拆分的图片。":"This post has no image to split.","已载入帖子原图。":"Original image loaded from the post."," 张图，请选一张。":" images. Choose one.","有分片超过浏览器保护尺寸，请增加行列数，不会自动缩小原图。":"A tile exceeds the browser's canvas limit. Increase the number of rows or columns. The original image will not be resized.","浏览器无法分配分片画布。":"Your browser could not create a canvas for the tile.","下载全部 ":"Download all "," 像素":" pixels","第 ":"No. "," 条":" ","竖":"vertical","横":"horizontal","分割线":" cut line"," 片 · ":" · ","下载 ":"Download ","下载第 ":"Download tile "," 片 ":" · ","共 ":""," 片，顺序从左到右、从上到下。\n分割线和编号不会出现在导出图里。":" tiles, ordered left to right, then top to bottom.\nCut lines and numbers are not included in exported images.","\nJPEG 的透明区域填白。":"\nJPEG fills fully transparent areas with white.","全部图片 ":"All images: ","超过 ZIP 上限":"Over the ZIP size limit","图片 ":"Images: ","请选择保存文件夹…":"Choose a destination folder…","已取消选择文件夹。也可直接下载 ZIP。":"Folder selection canceled. You can still download a ZIP.","正在准备 ZIP…":"Preparing ZIP…","正在准备 ":"Preparing ","这个文件夹已有同名分片，请选择其他保存位置。":"This folder already contains files with those names. Choose a different folder.","正在处理第 ":"Processing tile "," 片…":"…"," 编码该分片。":" for this tile.","再次下载 ":"Download again: ","ZIP 已超过 150 MB，请逐张下载，或在支持文件夹保存的浏览器中下载全部。":"The ZIP exceeds 150 MB. Download tiles individually or use a browser that supports saving to a folder.","点这里下载 ZIP（":"Download ZIP (","ZIP 已就绪，内含 ":"ZIP ready. It contains "," 张带序号的 ":" numbered ","。若没开始下载，请点下方链接。":" files. If the download did not start, use the link below.","分片已就绪。若没开始下载，请点下方链接。":"The tile is ready. If the download did not start, use the link below.","已保存 ":"Saved "," 到所选文件夹。":" to the selected folder.","粘贴":"Paste"};
+const englishStatic={"下载公开 X 帖子的原图、视频和动图，也能在浏览器里拼接、拆分图片。":"Download images, videos, and GIFs from public X posts. Stitch or split images in your browser.","切换外观":"Switch appearance","深色":"Dark","下载 X 的原图、视频和动图，也能拼接或拆分图片。":"Download images, videos, and GIFs from X. Stitch or split images.","工具入口":"Tool navigation","下载与拼接":"Download & stitch","拆分图片":"Split images","X 帖子链接":"X post URL","粘贴 x.com 或 twitter.com 帖子链接":"Paste an x.com or twitter.com post URL","清空链接":"Clear link","粘贴":"Paste","读取媒体":"Load media","支持公开 X 帖子。原图按发帖顺序导入，单张可直接下载。拖入的本地图不会上传。":"Public X posts only. Images load in post order. A single image can be downloaded directly. Local images are never uploaded.","视频与动图":"Videos & GIFs","MP4 保留 X 提供的画质。X 动图本身是 MP4；转换为 GIF 时最长支持 20 秒，最长边不超过 480 像素。":"MP4 keeps the quality supplied by X. X animations are served as MP4. GIF conversion supports up to 20 seconds and a 480 px long edge.","图片顺序":"Image order","拖入图片，或点这里选图":"Drop images here or click to browse","把拆开的图片拖进来，或从上方导入推文。列表可拖动排序，手机可点上移、下移。":"Drop in image strips or import them from a post. Drag to reorder, or use Move up and Move down on mobile.","清空":"Clear all","布局":"Layout","自动":"Auto","横向":"Horizontal","纵向":"Vertical","每行两张":"Two per row","等待图片":"No images yet","拼接预览":"Stitch preview","图片格式":"Image format","原文件":"Original file","下载原像素 PNG":"Download full-size PNG","预览缩小不影响导出尺寸。":"The smaller preview does not affect export size.","从链接导入图片":"Import from a link","拆分用的图片链接":"Image URL for splitting","粘贴图片直链或 X 帖子链接":"Paste a direct image link or an X post URL","清空拆分链接":"Clear image link","读取图片":"Load image","选择要拆的图片":"Choose an image to split","选择一张图片":"Choose an image","拖入整张图片，或点这里选图":"Drop an image here or click to browse","默认按行列等分。":"Rows and columns are evenly spaced by default.","拖动预览里的分割线，可调整每片的大小。":"Drag the cut lines in the preview to resize the tiles.","导出保留原始像素，不缩放。":"Exports keep the original pixels without scaling.","本地图片不会上传。":"Local images are never uploaded.","行":"Rows","增加行数":"Increase rows","减少行数":"Decrease rows","列":"Columns","增加列数":"Increase columns","减少列数":"Decrease columns","最多拆成 20 片。":"Up to 20 tiles.","其他切法":"Other layouts","常用切法":"Quick layouts","左右两片":"Two side by side","上下两片":"Two stacked","四宫格":"2 × 2 grid","恢复等分":"Reset to equal sizes","移除图片":"Remove image","分片预览":"Split preview","等待整张图片":"No image yet","带分割线的预览":"Image preview with cut lines","下载全部 PNG":"Download all PNG","打包下载 ZIP":"Download as ZIP","再次下载":"Download again"};
+
+const locale=document.documentElement?.dataset?.language==='en'?'en':'zh';
+function tr(key,...args){
+ const value=locale==='en'?(englishMessages[key]??key):key;
+ return args.length?value.replace(/%([1-9]\d*)/g,(token,index)=>String(args[index-1]??token)):value;
+}
+function initLanguage(){
+ const root=document.documentElement;
+ const button=document.getElementById('language-toggle');
+ if(!button||typeof window.location==='undefined'||typeof document.createTreeWalker!=='function')return;
+ const target=locale==='en'?'zh':'en';
+ button.textContent=target==='en'?'EN':'中文';
+ button.lang=target==='en'?'en':'zh-CN';
+ const name=target==='en'?'Switch to English / 切换到英文':'切换到中文 / Switch to Chinese';
+ button.setAttribute('aria-label',name);button.title=name;
+ button.onclick=()=>{
+  const next=new URL(window.location.href);next.searchParams.delete('lang');
+  try{localStorage.setItem('xmedia-language',target);}
+  catch{next.searchParams.set('lang',target);}
+  if(next.href===window.location.href)window.location.reload();else window.location.replace(next.href);
+ };
+ if(locale!=='en')return;
+ const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(tw.nextNode()){
+  const n=tw.currentNode;
+  if(n.parentElement?.closest('script,style,#language-toggle'))continue;
+  const s=n.nodeValue,key=s.trim();
+  if(Object.prototype.hasOwnProperty.call(englishStatic,key))n.nodeValue=s.replace(key,()=>englishStatic[key]);
+ }
+ for(const node of document.querySelectorAll('[aria-label],[title],[placeholder],[alt],meta[name="description"]'))
+  for(const attr of ['aria-label','title','placeholder','alt','content']){
+   const key=node.getAttribute(attr);
+   if(key&&Object.prototype.hasOwnProperty.call(englishStatic,key))node.setAttribute(attr,englishStatic[key]);
+  }
+}
+initLanguage();
+
 // Follow the OS until the visitor chooses a mode. File processing is unchanged.
 if(typeof window.matchMedia==='function'){
  const root=document.documentElement,button=document.getElementById('theme-toggle'),label=document.getElementById('theme-label');
  const preference=window.matchMedia('(prefers-color-scheme: dark)');
  let fixed=/^(light|dark)$/.test(root.dataset.theme);
- function applyTheme(theme){root.dataset.theme=theme;const next=theme==='dark'?'浅色':'深色';label.textContent=next;button.setAttribute('aria-label','切换到'+next+'模式');button.title='切换到'+next+'模式';}
+ function applyTheme(theme){root.dataset.theme=theme;const next=theme==='dark'?tr("浅色"):tr("深色");label.textContent=next;button.setAttribute('aria-label',tr("切换到")+next+tr("模式"));button.title=tr("切换到")+next+tr("模式");}
  function followSystem(){if(!fixed)applyTheme(preference.matches?'dark':'light');}
  if(fixed)applyTheme(root.dataset.theme);else followSystem();
  if(typeof preference.addEventListener==='function')preference.addEventListener('change',followSystem);
@@ -94,7 +146,7 @@ function sizePreview(id,measure){
  const out=el(id),prev=sizeRequests.get(id);
  if(prev)clearTimeout(prev.timer);
  const ticket={};sizeRequests.set(id,ticket);
- out.hidden=!measure;out.textContent=measure?'计算文件大小…':'';out.title='';
+ out.hidden=!measure;out.textContent=measure?tr("计算文件大小…"):'';out.title='';
  if(!measure)return;
  const current=()=>sizeRequests.get(id)===ticket;
  ticket.timer=setTimeout(()=>{
@@ -102,21 +154,21 @@ function sizePreview(id,measure){
    if(!current())return;
    const c=document.createElement('canvas');
    try{await measure(c,out,current);}
-   catch{if(current())out.textContent='暂无法预估文件大小';}
+   catch{if(current())out.textContent=tr("暂无法预估文件大小");}
    finally{c.width=c.height=1;}
-  }).catch(()=>{if(current())out.textContent='暂无法预估文件大小'});
+  }).catch(()=>{if(current())out.textContent=tr("暂无法预估文件大小")});
  },180);
 }
 function fitsCanvas(w,h){return w<=32767&&h<=32767&&w*h<=80000000}
 function originalSingle(){return state.items.length===1&&el('stitch-format').value==='original'?state.items[0]:null}
 function stitchSize(job){
  const single=originalSingle();
- if(single){sizePreview('stitch-size',null);const out=el('stitch-size');out.hidden=false;out.textContent=sizeText(single.blob.size);out.title=single.blob.size.toLocaleString()+' 字节';return}
+ if(single){sizePreview('stitch-size',null);const out=el('stitch-size');out.hidden=false;out.textContent=sizeText(single.blob.size);out.title=single.blob.size.toLocaleString()+tr(" 字节");return}
  const fmt=format('stitch-format');
  sizePreview('stitch-size',job&&fitsCanvas(job.w,job.h)&& (async(c,out,current)=>{
   paint(c,job,1,fmt);
-  const b=await encode(c,fmt,'无法预估文件大小');
-  if(current()){out.textContent=sizeText(b.size);out.title=b.size.toLocaleString()+' 字节'}
+  const b=await encode(c,fmt,tr("无法预估文件大小"));
+  if(current()){out.textContent=sizeText(b.size);out.title=b.size.toLocaleString()+tr(" 字节")}
  }));
 }
 const publicHosts=new Set(['x.com','www.x.com','mobile.x.com','twitter.com','www.twitter.com','mobile.twitter.com']);
@@ -149,14 +201,14 @@ async function publicFetch(url){
 }
 async function fetchPost(raw){
  const id=postId(raw);
- if(!id)throw Error('请粘贴公开 X / Twitter 帖子的完整链接。');
+ if(!id)throw Error(tr("请粘贴公开 X / Twitter 帖子的完整链接。"));
  let response;
  try{response=await publicFetch('https://api.fxtwitter.com/status/'+id)}
- catch{throw Error('浏览器连不上 FxEmbed。检查网络，或下载原图后手动选图。')}
- if(response.status===404)throw Error('FxEmbed 没找到这条帖子。请确认它可公开访问。');
- if(!response.ok)throw Error('FxEmbed 暂时无法读取该帖（HTTP '+response.status+'）。');
+ catch{throw Error(tr("浏览器连不上 FxEmbed。检查网络，或下载原图后手动选图。"))}
+ if(response.status===404)throw Error(tr("FxEmbed 没找到这条帖子。请确认它可公开访问。"));
+ if(!response.ok)throw Error(tr("FxEmbed 暂时无法读取该帖（HTTP ")+response.status+'）。');
  const payload=await response.json(),photos=originalPhotos(payload),videos=postVideos(payload);
- if(!photos.length&&!videos.length)throw Error('该帖没有可下载的原图或 MP4。直播和外部播放器不支持。');
+ if(!photos.length&&!videos.length)throw Error(tr("该帖没有可下载的原图或 MP4。直播和外部播放器不支持。"));
  return {id,photos,videos};
 }
 function mp4Url(raw){
@@ -181,12 +233,12 @@ function postVideos(payload){
 const movieLimit=96*1024*1024;
 async function fetchMovie(url,limit=movieLimit){
  const response=await fetch(mp4Url(url),{mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(90000)});
- if(!response.ok||!/^video\/mp4(?:;|$)/i.test(response.headers.get('content-type')||''))throw Error('X 未返回 MP4 文件。');
- if(Number(response.headers.get('content-length'))>limit)throw Error('视频超过站内处理上限，请打开 X 原文件保存。');
+ if(!response.ok||!/^video\/mp4(?:;|$)/i.test(response.headers.get('content-type')||''))throw Error(tr("X 未返回 MP4 文件。"));
+ if(Number(response.headers.get('content-length'))>limit)throw Error(tr("视频超过站内处理上限，请打开 X 原文件保存。"));
  const reader=response.body.getReader(),parts=[];let size=0;
- try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit)throw Error('视频超过站内处理上限，请打开 X 原文件保存。');parts.push(value)}}
+ try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit)throw Error(tr("视频超过站内处理上限，请打开 X 原文件保存。"));parts.push(value)}}
  catch(e){await reader.cancel().catch(()=>{});throw e}
- if(size<12)throw Error('X 返回了不完整的视频文件。');
+ if(size<12)throw Error(tr("X 返回了不完整的视频文件。"));
  return new Blob(parts,{type:'video/mp4'});
 }
 function gifShort(n){return [n&255,n>>8&255]}
@@ -219,8 +271,8 @@ function gifFrame(rgba,w,h,delay){
 function videoEvent(video,type,start){
  return new Promise((resolve,reject)=>{
   const done=(error)=>{clearTimeout(timer);video.removeEventListener(type,ok);video.removeEventListener('error',bad);error?reject(error):resolve()};
-  const ok=()=>done(),bad=()=>done(Error('浏览器无法解码该动图的视频源。'));
-  const timer=setTimeout(()=>done(Error('读取动图帧超时，请改用原始 MP4。')),10000);
+  const ok=()=>done(),bad=()=>done(Error(tr("浏览器无法解码该动图的视频源。")));
+  const timer=setTimeout(()=>done(Error(tr("读取动图帧超时，请改用原始 MP4。"))),10000);
   video.addEventListener(type,ok);video.addEventListener('error',bad);
   try{start()}catch(e){done(e)}
  })
@@ -230,8 +282,8 @@ async function movieGif(blob,progress){
  video.muted=true;video.playsInline=true;video.preload='auto';
  try{
   await videoEvent(video,'loadeddata',()=>{video.src=url});
-  if(!Number.isFinite(video.duration)||video.duration<=0||!video.videoWidth||!video.videoHeight)throw Error('无法确定动图长度或尺寸，请改用 MP4。');
-  if(video.duration>20)throw Error('浏览器只转换 20 秒以内的动图。可下载完整 MP4。');
+  if(!Number.isFinite(video.duration)||video.duration<=0||!video.videoWidth||!video.videoHeight)throw Error(tr("无法确定动图长度或尺寸，请改用 MP4。"));
+  if(video.duration>20)throw Error(tr("浏览器只转换 20 秒以内的动图。可下载完整 MP4。"));
   const scale=Math.min(1,480/Math.max(video.videoWidth,video.videoHeight));
   const w=canvas.width=Math.max(1,Math.round(video.videoWidth*scale)),h=canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -256,44 +308,44 @@ function renderMovies(list,id){
  clearMovies();if(!list.length)return;el('movies').hidden=false;
  for(const m of list){
   const row=document.createElement('li'),info=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('small'),bar=document.createElement('div');
-  title.textContent=m.gif?'X 动图':'X 视频';detail.textContent=[m.w&&m.h?`${m.w} × ${m.h} px`:'',m.size?sizeText(m.size):''].filter(Boolean).join(' · ');
+  title.textContent=m.gif?tr("X 动图"):tr("X 视频");detail.textContent=[m.w&&m.h?`${m.w} × ${m.h} px`:'',m.size?sizeText(m.size):''].filter(Boolean).join(' · ');
   info.append(title,detail);bar.className='bar';
-  const original=document.createElement('a');original.href=m.url;original.target='_blank';original.rel='noopener noreferrer';original.className='download-link';original.textContent='打开 X 原文件';
+  const original=document.createElement('a');original.href=m.url;original.target='_blank';original.rel='noopener noreferrer';original.className='download-link';original.textContent=tr("打开 X 原文件");
   const output=async gif=>{
    if(mediaExporting)return;
    mediaExporting=true;el('movie-ready').hidden=true;if(mediaFileUrl){URL.revokeObjectURL(mediaFileUrl);mediaFileUrl=''}
    const rev=mediaRevision,report=s=>{if(rev===mediaRevision)el('movie-status').textContent=s};
    const buttons=[...el('movie-list').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
-   report('正在读取 X 原文件…');
+   report(tr("正在读取 X 原文件…"));
    try{
     let blob=await fetchMovie(m.url,gif?32*1024*1024:movieLimit);
     if(rev!==mediaRevision)return;
-    if(gif)blob=await movieGif(blob,(i,n)=>report(`正在转换 GIF：${i} / ${n} 帧…`));
+    if(gif)blob=await movieGif(blob,(i,n)=>report(tr("正在转换 GIF：%1 / %2 帧…",i,n)));
     if(rev!==mediaRevision)return;
     mediaFileUrl=URL.createObjectURL(blob);
     const name=`x-${id}_${String(m.index).padStart(2,'0')}.${gif?'gif':'mp4'}`, ready=el('movie-ready');
-    ready.href=mediaFileUrl;ready.download=name;setActionLabel(ready,`下载 ${gif?'GIF':'MP4'}（${sizeText(blob.size)}）`,'download');ready.hidden=false;ready.click();
-    report('文件已就绪。浏览器没自动保存时，可以点下面的链接。');
-   }catch(e){report((e instanceof TypeError?'浏览器无法读取 X 原文件。':e.message)+' 也可以试试「打开 X 原文件」。')}
+    ready.href=mediaFileUrl;ready.download=name;setActionLabel(ready,tr("下载 %1（%2）",gif?'GIF':'MP4',sizeText(blob.size)),'download');ready.hidden=false;ready.click();
+    report(tr("文件已就绪。浏览器没自动保存时，可以点下面的链接。"));
+   }catch(e){report((e instanceof TypeError?tr("浏览器无法读取 X 原文件。"):e.message)+tr(" 也可以试试「打开 X 原文件」。"))}
    finally{mediaExporting=false;for(const b of el('movie-list').querySelectorAll('button'))b.disabled=false}
   };
-  bar.append(btn('下载 MP4','下载原始 MP4',()=>output(false),mediaExporting));
-  if(m.gif)bar.append(btn('下载 GIF','将 X 动图转换为 GIF',()=>output(true),mediaExporting));
+  bar.append(btn(tr("下载 MP4"),tr("下载原始 MP4"),()=>output(false),mediaExporting));
+  if(m.gif)bar.append(btn(tr("下载 GIF"),tr("将 X 动图转换为 GIF"),()=>output(true),mediaExporting));
   bar.append(original);row.append(info,bar);el('movie-list').append(row);
  }
 }
 
 async function fetchImage(url){
  const r=await publicFetch(url);
- if(!r.ok)throw Error('X 原图下载失败（HTTP '+r.status+'），未使用缩略图。');
- if(!r.headers.get('content-type')?.startsWith('image/'))throw Error('X 没有返回图片。');
+ if(!r.ok)throw Error(tr("X 原图下载失败（HTTP ")+r.status+tr("），未使用缩略图。"));
+ if(!r.headers.get('content-type')?.startsWith('image/'))throw Error(tr("X 没有返回图片。"));
  return r.blob();
 }
 async function load(blob,name){
   const url=URL.createObjectURL(blob), img=new Image();
   img.src=url;
   try{await img.decode();if(!img.naturalWidth||!img.naturalHeight)throw Error()}
-  catch{URL.revokeObjectURL(url);throw Error('无法解码图片：'+name)}
+  catch{URL.revokeObjectURL(url);throw Error(tr("无法解码图片：")+name)}
   return {url,img,blob,name,w:img.naturalWidth,h:img.naturalHeight,id:++state.serial};
 }
 function revoke(items){for(const p of items)URL.revokeObjectURL(p.url)}
@@ -303,7 +355,7 @@ async function add(files){
   setBusy(true);
   const added=[], bad=[];try{
     for(const f of files){try{added.push(await load(f,f.name))}catch(e){bad.push(e.message)}}
-    state.items.push(...added);status(bad.length?`已加入 ${added.length} 张；${bad.join('；')}`:`已加入 ${added.length} 张。`,!!bad.length);render();
+    state.items.push(...added);status(bad.length?tr("已加入 %1 张；%2",added.length,bad.join('；')):tr("已加入 %1 张。",added.length),!!bad.length);render();
   }finally{setBusy(false)}
 }
 let postRevision=0;
@@ -315,27 +367,27 @@ el('paste-post').onclick=async()=>{
   const value=(await navigator.clipboard.readText()).trim();
   if(revision!==postRevision)return;
   if(value){el('post').value=value;el('post').oninput();if(!state.busy)status('')}
-  else if(!state.busy)status('剪贴板没有文本，可直接在输入框粘贴。');
+  else if(!state.busy)status(tr("剪贴板没有文本，可直接在输入框粘贴。"));
  }catch{
   if(revision!==postRevision)return;
-  if(!state.busy)status('浏览器未允许读取剪贴板。请长按输入框粘贴，或用 Ctrl/⌘ + V。');
+  if(!state.busy)status(tr("浏览器未允许读取剪贴板。请长按输入框粘贴，或用 Ctrl/⌘ + V。"));
  }
  el('post').focus();
 };
 el('source').onsubmit=async e=>{
-  e.preventDefault();if(state.busy)return;setBusy(true);clearMovies();status('正在读取帖子媒体…');
+  e.preventDefault();if(state.busy)return;setBusy(true);clearMovies();status(tr("正在读取帖子媒体…"));
   let loaded=[];try{
     const {id,photos:items,videos}=await fetchPost(el('post').value);
     renderMovies(videos,id);
-    if(!items.length){status(`已找到 ${videos.length} 个视频或动图。`);return}
+    if(!items.length){status(tr("已找到 %1 个视频或动图。",videos.length));return}
     for(const [i,p] of items.entries()){
-      status(`正在加载原图 ${i+1} / ${items.length}…`);
-      try{loaded.push(await load(await fetchImage(p),`帖子图 ${i+1}`))}
-      catch(e){throw Error(`第 ${i+1} 张：${e.message}`)}
+      status(tr("正在加载原图 %1 / %2…",i+1,items.length));
+      try{loaded.push(await load(await fetchImage(p),tr("帖子图 %1",i+1)))}
+      catch(e){throw Error(tr("第 %1 张：%2",i+1,e.message))}
     }
     revoke(state.items);state.items=loaded;loaded=[];el('layout').value='auto';
-    status(state.items.length===1?'已导入单张原图，可直接下载。':`已按贴文顺序导入 ${state.items.length} 张原图。`);render();
-  }catch(e){revoke(loaded);status(e.message+' 现有图片未替换。',true)}
+    status(state.items.length===1?tr("已导入单张原图，可直接下载。"):tr("已按贴文顺序导入 %1 张原图。",state.items.length));render();
+  }catch(e){revoke(loaded);status(e.message+tr(" 现有图片未替换。"),true)}
   finally{setBusy(false)}
 };
 el('drop').onclick=()=>el('files').click();el('files').onchange=e=>{add([...e.target.files]);e.target.value=''};
@@ -357,7 +409,7 @@ function setActionLabel(node,label,kind){
  path.setAttribute('d',actionPaths[kind]);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.85');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');
  svg.append(path);node.prepend(svg);node.classList.add(label?'action-label':'action-icon-only');
 }
-function btn(label,title,fn,disabled=false){const b=document.createElement('button');setActionLabel(b,label,label.startsWith('下载')?'download':null);b.setAttribute('aria-label',title);b.title=title;b.disabled=disabled;b.onclick=fn;return b}
+function btn(label,title,fn,disabled=false){const b=document.createElement('button');setActionLabel(b,label,label.startsWith(tr("下载"))?'download':null);b.setAttribute('aria-label',title);b.title=title;b.disabled=disabled;b.onclick=fn;return b}
 function list(){
   const host=el('tiles');host.replaceChildren();el('clear').hidden=!state.items.length;
   state.items.forEach((p,i)=>{
@@ -366,7 +418,7 @@ function list(){
     const info=document.createElement('span'), name=document.createElement('b'), dims=document.createElement('small');
     name.textContent=(i+1)+'. '+p.name;dims.textContent=p.w+' × '+p.h;info.append(name,dims);
     const controls=document.createElement('span');
-    controls.append(btn('上移','上移第 '+(i+1)+' 张',()=>move(i,i-1),!i),btn('下移','下移第 '+(i+1)+' 张',()=>move(i,i+1),i===state.items.length-1),btn('×','删除第 '+(i+1)+' 张',()=>{if(!state.busy){revoke(state.items.splice(i,1));render()}}));
+    controls.append(btn(tr("上移"),tr("上移第 ")+(i+1)+tr(" 张"),()=>move(i,i-1),!i),btn(tr("下移"),tr("下移第 ")+(i+1)+tr(" 张"),()=>move(i,i+1),i===state.items.length-1),btn('×',tr("删除第 ")+(i+1)+tr(" 张"),()=>{if(!state.busy){revoke(state.items.splice(i,1));render()}}));
     row.ondragstart=e=>{state.drag=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};
     row.ondragend=()=>{state.drag=null;for(const item of host.children)item.classList.remove('over')};
     row.ondragover=e=>{if(state.drag!==null){e.preventDefault();row.classList.add('over')}};
@@ -398,7 +450,7 @@ function auto(items){
 }
 function paint(canvas,job,scale,fmt){
   canvas.width=Math.max(1,Math.round(job.w*scale));canvas.height=Math.max(1,Math.round(job.h*scale));
-  const c=canvas.getContext('2d');if(!c)throw Error('浏览器无法分配画布。');
+  const c=canvas.getContext('2d');if(!c)throw Error(tr("浏览器无法分配画布。"));
   fillWhite(c,canvas.width,canvas.height,fmt);
   c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=scale!==1;
   for(const {p,x,y} of job.positions)c.drawImage(p.img,x,y);
@@ -409,19 +461,19 @@ function render(){
   if(single&&!state.wasSingle)sel.value='original';
   if(!single&&sel.value==='original')sel.value='png';
   state.wasSingle=single;syncFormatBar('stitch');
-  setActionLabel(el('save'),originalSingle()?'下载原文件':'下载原像素 '+format('stitch-format').label,'download');
+  setActionLabel(el('save'),originalSingle()?tr("下载原文件"):tr("下载原像素 ")+format('stitch-format').label,'download');
   list();const has=state.items.length>0;el('empty').hidden=has;el('preview').hidden=!has;
-  if(!has){stitchSize(null);state.layout=null;el('save').disabled=true;el('meta').textContent='';el('geometry').textContent='预览缩小不影响导出尺寸。';return}
+  if(!has){stitchSize(null);state.layout=null;el('save').disabled=true;el('meta').textContent='';el('geometry').textContent=tr("预览缩小不影响导出尺寸。");return}
   const mode=el('layout').value==='auto'?auto(state.items):el('layout').value;
   const plan=layout(state.items,mode);state.layout=plan;stitchSize(plan);
   el('meta').textContent=`${plan.w.toLocaleString()} × ${plan.h.toLocaleString()} px`;
-  const label={across:'横向',down:'纵向',grid:'每行两张'}[mode];
+  const label={across:tr("横向"),down:tr("纵向"),grid:tr("每行两张")}[mode];
   const area=state.items.reduce((a,p)=>a+p.w*p.h,0);
-  el('geometry').textContent=single?'单张图片，无需拼接。':`当前：${label} · ${state.items.length} 张 · ${area<plan.w*plan.h?'尺寸不同，空白处'+(format('stitch-format').ext==='jpg'?'填白':'保留透明'):'边缘直接对齐'}`;
+  el('geometry').textContent=single?tr("单张图片，无需拼接。"):tr("当前：%1 · %2 张 · %3",label,state.items.length,area<plan.w*plan.h?tr("尺寸不同，空白处")+(format('stitch-format').ext==='jpg'?tr("填白"):tr("保留透明")):tr("边缘直接对齐"));
   paint(el('preview'),plan,Math.min(1,1200/plan.w,1000/plan.h));el('save').disabled=state.busy;
 }
 el('stitch-format').onchange=()=>{
- setActionLabel(el('save'),'下载原像素 '+format('stitch-format').label,'download');
+ setActionLabel(el('save'),tr("下载原像素 ")+format('stitch-format').label,'download');
  render();
 };
 el('layout').onchange=render;el('clear').onclick=()=>{if(!state.busy){revoke(state.items);state.items=[];status('');render()}};
@@ -431,21 +483,21 @@ el('save').onclick=async()=>{
   if(single){
     const ext={'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp','image/avif':'avif','image/bmp':'bmp','image/svg+xml':'svg','image/x-icon':'ico'}[single.blob.type]||'';
     const a=document.createElement('a');a.href=single.url;a.download=single.name+(ext&&!/\.[a-z0-9]{2,6}$/i.test(single.name)?'.'+ext:'');a.click();
-    status('已发起原文件下载。');return;
+    status(tr("已发起原文件下载。"));return;
   }
-  if(!fitsCanvas(j.w,j.h)){status('画布超过此工具的 8,000 万像素或单边 32,767 像素保护上限。可改成网格或分批导出，不会自动缩图。',true);return}
-  const fmt=format('stitch-format');setBusy(true);status('正在导出原像素 '+fmt.label+'…');let c;
+  if(!fitsCanvas(j.w,j.h)){status(tr("画布超过此工具的 8,000 万像素或单边 32,767 像素保护上限。可改成网格或分批导出，不会自动缩图。"),true);return}
+  const fmt=format('stitch-format');setBusy(true);status(tr("正在导出原像素 ")+fmt.label+'…');let c;
   try{
     c=document.createElement('canvas');paint(c,j,1,fmt);
-    const blob=await encode(c,fmt,'浏览器无法以 '+fmt.label+' 编码这张大图。');
-    const a=document.createElement('a'), url=URL.createObjectURL(blob);a.href=url;a.download=`stitched-${j.w}x${j.h}.${fmt.ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status(`已生成 ${j.w} × ${j.h} ${fmt.label}。`)
+    const blob=await encode(c,fmt,tr("浏览器无法以 ")+fmt.label+tr(" 编码这张大图。"));
+    const a=document.createElement('a'), url=URL.createObjectURL(blob);a.href=url;a.download=`stitched-${j.w}x${j.h}.${fmt.ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status(tr("已生成 %1 × %2 %3。",j.w,j.h,fmt.label))
   }catch(e){status(e.message,true)}finally{if(c){c.width=1;c.height=1}setBusy(false)}
 };
 // Grid boundaries are computed in original integer pixels, never from the scaled preview.
 const MAX_SPLIT_PIECES=20;
 function splitRects(w,h,rows,cols){
  if(![w,h,rows,cols].every(Number.isSafeInteger)||rows<1||cols<1||cols>w||rows>h||rows*cols<2||rows*cols>MAX_SPLIT_PIECES)
-   throw Error('请设置 2 到 20 片。行列数不能超过图片对应的像素数。');
+   throw Error(tr("请设置 2 到 20 片。行列数不能超过图片对应的像素数。"));
  const pieces=[];
  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
   const x=Math.floor(col*w/cols), y=Math.floor(row*h/rows);
@@ -543,7 +595,7 @@ function showSplitChoices(items){
  const list=el('split-choice-list');
  for(const [i,item] of items.entries()){
   const row=document.createElement('li'),button=document.createElement('button'),thumb=document.createElement('img'),caption=document.createElement('span');
-  button.type='button';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','选择第 '+(i+1)+' 张：'+item.name);button.title=item.name;
+  button.type='button';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',tr("选择第 ")+(i+1)+tr(" 张：")+item.name);button.title=item.name;
   thumb.alt='';thumb.loading='lazy';thumb.referrerPolicy='no-referrer';
   if(item.file){thumb.src=URL.createObjectURL(item.file);splitThumbs.push(thumb.src)}
   else{const url=new URL(item.url);url.searchParams.set('name','small');thumb.src=url.href}
@@ -558,24 +610,24 @@ async function activateSplitImage(item){
  if(split.image)revoke([split.image]);
  split.image=image;
  splitClampCount('rows');splitClampCount('cols');
- splitStatus('已读取 '+image.name+'。');renderSplit();
+ splitStatus(tr("已读取 ")+image.name+'。');renderSplit();
 }
 async function pickSplitChoice(index){
  const item=splitChoices[index];if(split.busy||!item)return;
- splitBusy(true);splitSourceStatus('正在加载第 '+(index+1)+' 张原图…');
+ splitBusy(true);splitSourceStatus(tr("正在加载第 ")+(index+1)+tr(" 张原图…"));
  try{
   await activateSplitImage(item);
   for(const [i,button] of [...el('split-choice-list').querySelectorAll('button')].entries())button.setAttribute('aria-pressed',String(i===index));
-  splitSourceStatus('已选第 '+(index+1)+' 张，可点击其他缩略图更换。');
- }catch(e){splitSourceStatus(e.message+'\n当前图片未替换。',true)}
+  splitSourceStatus(tr("已选第 ")+(index+1)+tr(" 张，可点击其他缩略图更换。"));
+ }catch(e){splitSourceStatus(e.message+tr("\n当前图片未替换。"),true)}
  finally{splitBusy(false)}
 }
 async function addSplit(files){
  if(split.busy||!files.length)return;
  clearSplitChoices();splitSourceStatus('');
  const items=files.map(file=>({file,name:file.name}));
- if(items.length>1){showSplitChoices(items);splitSourceStatus('找到 '+items.length+' 张本地图，请选一张。');return}
- splitBusy(true);splitStatus('正在读取图片…');
+ if(items.length>1){showSplitChoices(items);splitSourceStatus(tr("找到 ")+items.length+tr(" 张本地图，请选一张。"));return}
+ splitBusy(true);splitStatus(tr("正在读取图片…"));
  try{await activateSplitImage(items[0])}
  catch(e){splitStatus(e.message,true)}
  finally{splitBusy(false)}
@@ -588,56 +640,56 @@ el('split-paste-post').onclick=async()=>{
   const value=(await navigator.clipboard.readText()).trim();
   if(rev!==splitLinkRevision||split.busy)return;
   if(value){el('split-post').value=value;el('split-post').oninput();splitSourceStatus('')}
-  else splitSourceStatus('剪贴板没有文本，可直接在输入框粘贴。');
- }catch{if(rev===splitLinkRevision&&!split.busy)splitSourceStatus('浏览器未允许读取剪贴板，请长按输入框粘贴。')}
+  else splitSourceStatus(tr("剪贴板没有文本，可直接在输入框粘贴。"));
+ }catch{if(rev===splitLinkRevision&&!split.busy)splitSourceStatus(tr("浏览器未允许读取剪贴板，请长按输入框粘贴。"))}
  if(!split.busy)el('split-post').focus();
 };
 function externalSplitURL(raw){
  try{const u=new URL(raw.trim());if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return null;return u}catch{return null}
 }
 function externalSplitName(url){
- try{return decodeURIComponent(url.pathname.split('/').pop()).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,100)||'网络图片'}catch{return '网络图片'}
+ try{return decodeURIComponent(url.pathname.split('/').pop()).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,100)||tr("网络图片")}catch{return tr("网络图片")}
 }
 async function fetchExternalSplitImage(url){
- const u=externalSplitURL(url);if(!u)throw Error('请输入 HTTP 或 HTTPS 图片链接。');
- if(u.protocol==='http:'&&typeof location!=='undefined'&&location.protocol==='https:')throw Error('网页无法读取未加密的 HTTP 图片。请使用 HTTPS 链接，或保存后上传。');
+ const u=externalSplitURL(url);if(!u)throw Error(tr("请输入 HTTP 或 HTTPS 图片链接。"));
+ if(u.protocol==='http:'&&typeof location!=='undefined'&&location.protocol==='https:')throw Error(tr("网页无法读取未加密的 HTTP 图片。请使用 HTTPS 链接，或保存后上传。"));
  let r;
  try{r=await fetch(u.href,{mode:'cors',credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)})}
- catch{throw Error('无法从这个地址读取图片。若网站禁止跨站访问，请先保存图片再拖入。')}
- if(!r.ok)throw Error('图片地址暂时不可用（HTTP '+r.status+'）。');
+ catch{throw Error(tr("无法从这个地址读取图片。若网站禁止跨站访问，请先保存图片再拖入。"))}
+ if(!r.ok)throw Error(tr("图片地址暂时不可用（HTTP ")+r.status+'）。');
  const type=r.headers.get('content-type')||'';
- if(!/^image\//i.test(type)&&!/^application\/octet-stream\b/i.test(type))throw Error('该 URL 没返回图片。请粘贴图片直链，而不是网页地址。');
+ if(!/^image\//i.test(type)&&!/^application\/octet-stream\b/i.test(type))throw Error(tr("该 URL 没返回图片。请粘贴图片直链，而不是网页地址。"));
  return r.blob();
 }
 el('split-source').onsubmit=async e=>{
  e.preventDefault();if(split.busy)return;
- splitLinkRevision++;clearSplitChoices();splitBusy(true);splitSourceStatus('正在读取帖子图片…');
+ splitLinkRevision++;clearSplitChoices();splitBusy(true);splitSourceStatus(tr("正在读取帖子图片…"));
  try{
   const raw=el('split-post').value,u=externalSplitURL(raw);
-  if(!u)throw Error('请输入图片直链或公开 X 帖子链接。');
+  if(!u)throw Error(tr("请输入图片直链或公开 X 帖子链接。"));
   if(!postId(raw)){
    await activateSplitImage({url:u.href,name:externalSplitName(u),external:!/^https:\/\/pbs\.twimg\.com$/.test(u.origin)});
-   splitSourceStatus('已载入链接图片。');return;
+   splitSourceStatus(tr("已载入链接图片。"));return;
   }
   const {id,photos}=await fetchPost(raw);
-  if(!photos.length)throw Error('这条帖子没有可拆分的图片。');
+  if(!photos.length)throw Error(tr("这条帖子没有可拆分的图片。"));
   const choices=photos.map((url,i)=>({url,name:'x-'+id+'_'+String(i+1).padStart(2,'0')}));
-  if(choices.length===1){await activateSplitImage(choices[0]);splitSourceStatus('已载入帖子原图。');}
-  else{showSplitChoices(choices);splitSourceStatus('找到 '+choices.length+' 张图，请选一张。');}
- }catch(e){splitSourceStatus(e.message+'\n当前图片未替换。',true)}
+  if(choices.length===1){await activateSplitImage(choices[0]);splitSourceStatus(tr("已载入帖子原图。"));}
+  else{showSplitChoices(choices);splitSourceStatus(tr("找到 ")+choices.length+tr(" 张图，请选一张。"));}
+ }catch(e){splitSourceStatus(e.message+tr("\n当前图片未替换。"),true)}
  finally{splitBusy(false)}
 };
 function paintSlice(c,p,rect,fmt){
  const {x,y,w,h}=rect;
- if(!fitsCanvas(w,h))throw Error('有分片超过浏览器保护尺寸，请增加行列数，不会自动缩小原图。');
+ if(!fitsCanvas(w,h))throw Error(tr("有分片超过浏览器保护尺寸，请增加行列数，不会自动缩小原图。"));
  c.width=w;c.height=h;
- const g=c.getContext('2d');if(!g)throw Error('浏览器无法分配分片画布。');
+ const g=c.getContext('2d');if(!g)throw Error(tr("浏览器无法分配分片画布。"));
  fillWhite(g,w,h,fmt);g.imageSmoothingEnabled=false;g.drawImage(p.img,x,y,w,h,0,0,w,h);
 }
 function canSaveFolder(host=window){return typeof host.showDirectoryPicker==='function'}
 function syncBulkLabel(fmt){
  const folder=canSaveFolder();
- setActionLabel(el('split-save-all'),'下载全部 '+fmt.label+(folder?'':'（ZIP）'),'download');
+ setActionLabel(el('split-save-all'),tr("下载全部 ")+fmt.label+(folder?'':'（ZIP）'),'download');
  el('split-save').hidden=!folder;
 }
 function splitExportStatus(message,error=false){
@@ -705,7 +757,7 @@ function positionCutButtons(){
   b.setAttribute('aria-valuemin',String(values[index-1]+1));
   b.setAttribute('aria-valuemax',String(values[index+1]-1));
   b.setAttribute('aria-valuenow',String(values[index]));
-  b.setAttribute('aria-valuetext',values[index]+' 像素');
+  b.setAttribute('aria-valuetext',values[index]+tr(" 像素"));
   if(key==='xs'){
    b.style.left=frame.x+f*frame.w+'px';b.style.top=frame.y+'px';b.style.height=frame.h+'px';
   }else{
@@ -723,7 +775,7 @@ function syncCutButtons(){
    const b=document.createElement('button'),vertical=key==='xs';
    b.type='button';b.className='cut '+(vertical?'cut-v':'cut-h');b.setAttribute('role','slider');
    b.setAttribute('aria-orientation',vertical?'horizontal':'vertical');
-   b.setAttribute('aria-label','第 '+index+' 条'+(vertical?'竖':'横')+'分割线');
+   b.setAttribute('aria-label',tr("第 ")+index+tr(" 条")+(vertical?tr("竖"):tr("横"))+tr("分割线"));
    b.disabled=split.busy;
    b.onpointerdown=e=>{
     if(split.busy||activeCut||e.button!==0)return;
@@ -773,12 +825,12 @@ function renderSplit(){
  const sizeLabels=[];
  for(const [i,rect] of split.pieces.entries()){
   const li=document.createElement('li'), label=document.createElement('span');
-  label.textContent='第 '+(i+1)+' 片 · '+rect.w+' × '+rect.h+' px';
+  label.textContent=tr("第 ")+(i+1)+tr(" 片 · ")+rect.w+' × '+rect.h+' px';
   const amount=document.createElement('small');label.append(amount);sizeLabels.push(amount);
-  li.append(label,btn('下载 '+fmt.label,'下载第 '+(i+1)+' 片 '+fmt.label,()=>exportSplit('one',i),split.busy));
+  li.append(label,btn(tr("下载 ")+fmt.label,tr("下载第 ")+(i+1)+tr(" 片 ")+fmt.label,()=>exportSplit('one',i),split.busy));
   host.append(li);
  }
- el('split-layout-status').textContent='共 '+split.pieces.length+' 片，顺序从左到右、从上到下。\n分割线和编号不会出现在导出图里。'+(fmt.ext==='jpg'?'\nJPEG 的透明区域填白。':'');
+ el('split-layout-status').textContent=tr("共 ")+split.pieces.length+tr(" 片，顺序从左到右、从上到下。\n分割线和编号不会出现在导出图里。")+(fmt.ext==='jpg'?tr("\nJPEG 的透明区域填白。"):'');
  el('split-save').disabled=el('split-save-all').disabled=split.busy;
  const pieces=split.pieces;
  sizePreview('split-size',async(canvas,out,current)=>{
@@ -786,13 +838,13 @@ function renderSplit(){
   for(const [i,rect] of pieces.entries()){
    if(!current())return;
    paintSlice(canvas,p,rect,fmt);
-   const b=await encode(canvas,fmt,'无法预估文件大小');
+   const b=await encode(canvas,fmt,tr("无法预估文件大小"));
    if(!current())return;
-   total+=b.size;sizeLabels[i].textContent=' · '+sizeText(b.size);sizeLabels[i].title=b.size.toLocaleString()+' 字节';
+   total+=b.size;sizeLabels[i].textContent=' · '+sizeText(b.size);sizeLabels[i].title=b.size.toLocaleString()+tr(" 字节");
   }
   const packed=zipByteSize(total,pieces.map((_,i)=>tileName(p.name,i,1,fmt)));
-  out.textContent='全部图片 '+sizeText(total)+' · '+(total>150*1024*1024?'超过 ZIP 上限':'ZIP '+sizeText(packed));
-  out.title='图片 '+total.toLocaleString()+' 字节'+(total>150*1024*1024?'':'；ZIP '+packed.toLocaleString()+' 字节');
+  out.textContent=tr("全部图片 ")+sizeText(total)+' · '+(total>150*1024*1024?tr("超过 ZIP 上限"):'ZIP '+sizeText(packed));
+  out.title=tr("图片 ")+total.toLocaleString()+tr(" 字节")+(total>150*1024*1024?'':'；ZIP '+packed.toLocaleString()+tr(" 字节"));
  });
 }
 async function exportSplit(kind,index){
@@ -803,12 +855,12 @@ async function exportSplit(kind,index){
  try{
   let dir=null;
   if(kind==='all'&&canSaveFolder()){
-   splitExportStatus('请选择保存文件夹…');
+   splitExportStatus(tr("请选择保存文件夹…"));
    try{dir=await window.showDirectoryPicker({mode:'readwrite'});}
-   catch(e){if(e.name==='AbortError'){splitExportStatus('已取消选择文件夹。也可直接下载 ZIP。');return;}}
+   catch(e){if(e.name==='AbortError'){splitExportStatus(tr("已取消选择文件夹。也可直接下载 ZIP。"));return;}}
   }
   if(kind==='all'&&!dir)kind='zip';
-  splitExportStatus(kind==='zip'?'正在准备 ZIP…':'正在准备 '+fmt.label+'…');
+  splitExportStatus(kind==='zip'?tr("正在准备 ZIP…"):tr("正在准备 ")+fmt.label+'…');
   let batch=1;
   if(dir){
    let found=false;
@@ -820,31 +872,31 @@ async function exportSplit(kind,index){
     }));
     if(!existing.some(Boolean)){found=true;break;}
    }
-   if(!found)throw Error('这个文件夹已有同名分片，请选择其他保存位置。');
+   if(!found)throw Error(tr("这个文件夹已有同名分片，请选择其他保存位置。"));
   }
   for(const i of wanted){
-   splitExportStatus('正在处理第 '+(wanted.indexOf(i)+1)+' / '+wanted.length+' 片…');paintSlice(c,p,pieces[i],fmt);
-   const blob=await encode(c,fmt,'浏览器无法以 '+fmt.label+' 编码该分片。');
+   splitExportStatus(tr("正在处理第 ")+(wanted.indexOf(i)+1)+' / '+wanted.length+tr(" 片…"));paintSlice(c,p,pieces[i],fmt);
+   const blob=await encode(c,fmt,tr("浏览器无法以 ")+fmt.label+tr(" 编码该分片。"));
    const name=tileName(p.name,i,batch,fmt);
-   if(kind==='one'){offerSplitDownload(blob,name,'再次下载 '+name);break;}
+   if(kind==='one'){offerSplitDownload(blob,name,tr("再次下载 ")+name);break;}
    if(dir){
     const handle=await dir.getFileHandle(name,{create:true});
     const stream=await handle.createWritable();
     try{await stream.write(blob);await stream.close()}catch(e){await stream.abort().catch(()=>{});throw e;}
    }else{
     total+=blob.size;
-    if(total>150*1024*1024)throw Error('ZIP 已超过 150 MB，请逐张下载，或在支持文件夹保存的浏览器中下载全部。');
+    if(total>150*1024*1024)throw Error(tr("ZIP 已超过 150 MB，请逐张下载，或在支持文件夹保存的浏览器中下载全部。"));
     entries.push({name,bytes:new Uint8Array(await blob.arrayBuffer())});
    }
   }
   if(kind==='zip'){
    const blob=zipFiles(entries);
-   offerSplitDownload(blob,'x-image-tiles-'+pieces.length+'.zip','点这里下载 ZIP（'+sizeText(blob.size)+'）');
-   splitExportStatus('ZIP 已就绪，内含 '+entries.length+' 张带序号的 '+fmt.label+'。若没开始下载，请点下方链接。');
+   offerSplitDownload(blob,'x-image-tiles-'+pieces.length+'.zip',tr("点这里下载 ZIP（")+sizeText(blob.size)+'）');
+   splitExportStatus(tr("ZIP 已就绪，内含 ")+entries.length+tr(" 张带序号的 ")+fmt.label+tr("。若没开始下载，请点下方链接。"));
   }else if(kind==='one'){
-   splitExportStatus('分片已就绪。若没开始下载，请点下方链接。');
+   splitExportStatus(tr("分片已就绪。若没开始下载，请点下方链接。"));
   }else{
-   splitExportStatus('已保存 '+pieces.length+' 张带序号的 '+fmt.label+' 到所选文件夹。');
+   splitExportStatus(tr("已保存 ")+pieces.length+tr(" 张带序号的 ")+fmt.label+tr(" 到所选文件夹。"));
   }
  }catch(e){splitExportStatus(e.message,true)}
  finally{c.width=c.height=1;splitBusy(false)}
@@ -871,7 +923,7 @@ wireFormatBar('stitch');wireFormatBar('split');
 el('split-equal').onclick=()=>{if(!split.busy&&!activeCut){split.grid=null;renderSplit();}};
 if(typeof ResizeObserver==='function')new ResizeObserver(positionCutButtons).observe(el('split-stage'));
 if(typeof location!=='undefined'){
- for(const id of ['paste-post','split-paste-post'])setActionLabel(el(id),'粘贴','paste');
+ for(const id of ['paste-post','split-paste-post'])setActionLabel(el(id),tr("粘贴"),'paste');
  for(const id of ['clear-post','split-clear-post'])setActionLabel(el(id),'','clear');
  for(const id of ['save','split-save'])setActionLabel(el(id),el(id).textContent,'download');
  syncSplitSteppers();
