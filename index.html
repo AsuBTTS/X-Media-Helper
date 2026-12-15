@@ -4,13 +4,14 @@
 :root{color-scheme:dark;--bg:#141515;--panel:#1e2020;--edge:#383b38;--ink:#f3f2e9;--muted:#a6aaa0;--accent:#e3fa8c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:30px 20px 55px}header{margin-bottom:24px}.tag{font-size:12px;letter-spacing:.22em;color:var(--accent)}h1{font-size:clamp(37px,7vw,72px);line-height:1.03;margin:.15em 0}p{color:var(--muted);margin:0}section,aside{min-width:0;background:var(--panel);border:1px solid var(--edge);border-radius:15px;padding:16px}.tools{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:15px;margin-top:15px}form,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}input,button,select{font:inherit;color:inherit;background:#292b29;border:1px solid var(--edge);border-radius:8px;padding:8px 12px}input{min-width:0;flex:1}button,select{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--accent);color:#181b0e;border-color:transparent;font-weight:650}.note{font-size:12px;margin-top:8px}.drop{border:1px dashed #717968;border-radius:10px;text-align:center;padding:20px 5px;background:#242721;color:var(--ink);width:100%;margin-bottom:12px}.drop.over{background:#41512a}h2{font-size:15px;margin:0 0 10px}.tiles{display:grid;gap:6px;margin:0;padding:0;list-style:none}.tile{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px;border:1px solid var(--edge);border-radius:8px;cursor:grab}.tile img{width:42px;height:38px;object-fit:contain;background:#111}.tile b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.tile small{color:var(--muted)}.tile button{padding:4px 6px;font-size:12px}.tile.over{border-color:var(--accent)}.stage{border-radius:9px;min-height:285px;display:grid;place-items:center;overflow:hidden;margin:12px 0;background:repeating-conic-gradient(#232524 0% 25%,#2b2e2c 0% 50%) 50%/22px 22px}.stage canvas{display:block;max-width:100%;max-height:65vh;object-fit:contain}.stage canvas[hidden], [hidden]{display:none!important}.meta{font-variant-numeric:tabular-nums;color:var(--accent)}#status{min-height:1.5em;margin-top:8px;color:var(--muted)}#status.error{color:#ffb39f}@media(max-width:700px){.tools{grid-template-columns:1fr}.stage{min-height:220px}main{padding:20px 10px}}
 .modes{display:flex;gap:7px;margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid var(--edge)}.modes button{min-width:108px}.modes button[aria-pressed=true]{background:var(--accent);font-weight:720;color:#181b0e}.modes button:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#split-panel .tools{margin-top:0}.split-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.split-grid label{display:inline-flex;align-items:center;gap:5px}.split-grid input{width:65px;flex:none}.split-results{margin:10px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}.split-results li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;font-size:.8rem;border-bottom:1px solid var(--edge);padding:3px 0}.split-results button{font-size:.76rem;padding:4px 6px}.error{color:#ffb39f}.split-dim{margin:8px 0}.split-presets button{padding:5px 8px;font-size:.84rem}@media(max-width:700px){h1{font-size:clamp(29px,8vw,48px)}header{margin-bottom:16px}.split-results{grid-template-columns:1fr}}
+.post-field{position:relative;flex:1 1 220px;min-width:0}.post-field input{width:100%;padding-right:46px}.post-field button{position:absolute;inset:0 1px 0 auto;width:42px;padding:0;border:0;background:transparent;font-size:22px;color:var(--muted)}.post-field button:hover{color:var(--accent)}#paste-post{white-space:nowrap}@media(max-width:520px){.post-field{flex-basis:calc(100% - 85px)}#import{width:100%}}
 </style></head>
 <body><main><header><div class="tag">IMAGE STITCH / SPLIT</div><h1>X图片拼接拆分器</h1><p>把 X 上的分片拼回原图，也能把整图拆成多片。保留原始像素。</p></header>
 <nav class="modes" aria-label="工具入口"><button id="mode-stitch" type="button" aria-controls="stitch-panel" aria-pressed="true">拼接图片</button><button id="mode-split" type="button" aria-controls="split-panel" aria-pressed="false">拆分图片</button></nav>
 <div id="stitch-panel">
-<section><form id="source"><input id="post" aria-label="X 帖子链接" placeholder="粘贴 x.com 或 twitter.com 帖子链接" inputmode="url" spellcheck="false" autocapitalize="none" required><button id="import" class="primary">按顺序导入原图</button></form><p class="note">浏览器通过 FxEmbed 查询公开帖的图序，再直接从 X CDN 载入原尺寸（orig）。拖入的本地图不会上传。</p><div id="status" role="status" aria-live="polite"></div></section>
+<section><form id="source"><div class="post-field"><input id="post" aria-label="X 帖子链接" placeholder="粘贴 x.com 或 twitter.com 帖子链接" inputmode="url" spellcheck="false" autocapitalize="none" required><button type="button" id="clear-post" aria-label="清空链接" title="清空链接" hidden>×</button></div><button type="button" id="paste-post">粘贴</button><button id="import" class="primary">按顺序导入原图</button></form><p class="note">浏览器通过 FxEmbed 查询公开帖的图序，再直接从 X CDN 载入原尺寸（orig）。拖入的本地图不会上传。</p><div id="status" role="status" aria-live="polite"></div></section>
 <div class="tools"><aside><h2>图片顺序</h2><button id="drop" class="drop" type="button">拖入图片，或点这里选图</button><input id="files" type="file" accept="image/*" multiple hidden><ol id="tiles" class="tiles"></ol><p id="hint" class="note">把拆开的图片拖进来，或从上方导入推文。列表可拖动排序，手机可点上移、下移。</p><button id="clear" type="button" hidden style="margin-top:10px">清空</button></aside>
-<section><div class="bar"><label for="layout">布局</label><select id="layout"><option value="auto">自动</option><option value="across">横向</option><option value="down">纵向</option><option value="grid">每行两张</option></select><span id="meta" class="meta"></span></div><div class="stage"><p id="empty">等待图片</p><canvas id="preview" aria-label="拼接预览" hidden></canvas></div><div class="bar"><button class="primary" id="save" disabled>下载原像素 PNG</button><p id="geometry" class="note">预览缩小不影响导出尺寸。</p></div></section></div></div>
+<section><div class="bar"><label for="layout">布局</label><select id="layout"><option value="auto">自动</option><option value="across">横向</option><option value="down">纵向</option><option value="grid">每行两张</option></select><span id="meta" class="meta"></span></div><div class="stage"><p id="empty">等待图片</p><canvas id="preview" aria-label="拼接预览" hidden></canvas></div><div class="bar"><label for="stitch-format">格式</label><select id="stitch-format"><option value="png">PNG</option><option value="jpg">JPEG</option></select><button class="primary" id="save" disabled>下载原像素 PNG</button><p id="geometry" class="note">预览缩小不影响导出尺寸。</p></div></section></div></div>
 <div id="split-panel" hidden><div class="tools">
 <aside><h2>选择一张图片</h2><button id="split-drop" class="drop" type="button">拖入整张图片，或点这里选图</button><input id="split-file" type="file" accept="image/*" hidden>
 <p class="note">图片只在浏览器里处理。拆分不缩图；不能均分时，相邻分片的宽或高最多差 1 像素。</p>
@@ -19,11 +20,19 @@
 <button id="split-clear" type="button" hidden style="margin-top:12px">移除图片</button>
 <p id="split-status" class="note" role="status"></p></aside>
 <section><div class="bar"><h2 style="margin:0">分片预览</h2><span id="split-dims" class="meta"></span></div><div class="stage"><p id="split-empty">等待整张图片</p><canvas id="split-preview" aria-label="带分割线的预览" hidden></canvas></div>
-<div class="bar"><button class="primary" id="split-save-all" type="button" disabled>下载全部 PNG</button><button id="split-save" type="button" disabled>打包下载 ZIP</button></div><p id="split-layout-status" class="note" aria-live="polite"></p><ol id="split-results" class="split-results"></ol>
+<div class="bar"><label for="split-format">格式</label><select id="split-format"><option value="png">PNG</option><option value="jpg">JPEG</option></select><button class="primary" id="split-save-all" type="button" disabled>下载全部 PNG</button><button id="split-save" type="button" disabled>打包下载 ZIP</button></div><p id="split-layout-status" class="note" aria-live="polite"></p><ol id="split-results" class="split-results"></ol>
 </section></div></div></main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id), state={items:[],serial:0,layout:null,drag:null,busy:false};
+const formats={png:{label:'PNG',ext:'png',mime:'image/png'},jpg:{label:'JPEG',ext:'jpg',mime:'image/jpeg',quality:.95}};
+const format=id=>el(id).value==='jpg'?formats.jpg:formats.png;
+function encode(canvas,fmt,error){
+ return new Promise((resolve,reject)=>canvas.toBlob(b=>b?.type===fmt.mime?resolve(b):reject(Error(error)),fmt.mime,fmt.quality));
+}
+function fillWhite(ctx,w,h,fmt){
+ if(fmt?.ext==='jpg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+}
 const publicHosts=new Set(['x.com','www.x.com','mobile.x.com','twitter.com','www.twitter.com','mobile.twitter.com']);
 function postId(raw){
  try {
@@ -78,7 +87,7 @@ async function load(blob,name){
   return {url,img,name,w:img.naturalWidth,h:img.naturalHeight,id:++state.serial};
 }
 function revoke(items){for(const p of items)URL.revokeObjectURL(p.url)}
-function setBusy(value){state.busy=value;el('import').disabled=value;el('drop').disabled=value;el('clear').disabled=value;el('save').disabled=value||!state.layout}
+function setBusy(value){state.busy=value;el('stitch-format').disabled=value;el('import').disabled=value;el('drop').disabled=value;el('clear').disabled=value;el('save').disabled=value||!state.layout}
 async function add(files){
   if(state.busy||!files.length)return;
   setBusy(true);
@@ -87,6 +96,22 @@ async function add(files){
     state.items.push(...added);status(bad.length?`已加入 ${added.length} 张；${bad.join('；')}`:`已加入 ${added.length} 张。`,!!bad.length);render();
   }finally{setBusy(false)}
 }
+let postRevision=0;
+el('post').oninput=()=>{postRevision++;el('clear-post').hidden=!el('post').value};
+el('clear-post').onclick=()=>{el('post').value='';el('post').oninput();el('post').focus();if(!state.busy)status('')};
+el('paste-post').onclick=async()=>{
+ const revision=++postRevision;
+ try{
+  const value=(await navigator.clipboard.readText()).trim();
+  if(revision!==postRevision)return;
+  if(value){el('post').value=value;el('post').oninput();if(!state.busy)status('')}
+  else if(!state.busy)status('剪贴板没有文本，可直接在输入框粘贴。');
+ }catch{
+  if(revision!==postRevision)return;
+  if(!state.busy)status('浏览器未允许读取剪贴板。请长按输入框粘贴，或用 Ctrl/⌘ + V。');
+ }
+ el('post').focus();
+};
 el('source').onsubmit=async e=>{
   e.preventDefault();if(state.busy)return;setBusy(true);status('正在读取帖子图片…');
   let loaded=[];try{
@@ -146,9 +171,10 @@ function auto(items){
   if(sameWidth&&!sameHeight)return 'down';
   return aspect>0?'down':'across';
 }
-function paint(canvas,job,scale){
+function paint(canvas,job,scale,fmt){
   canvas.width=Math.max(1,Math.round(job.w*scale));canvas.height=Math.max(1,Math.round(job.h*scale));
   const c=canvas.getContext('2d');if(!c)throw Error('浏览器无法分配画布。');
+  fillWhite(c,canvas.width,canvas.height,fmt);
   c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=scale!==1;
   for(const {p,x,y} of job.positions)c.drawImage(p.img,x,y);
 }
@@ -160,18 +186,22 @@ function render(){
   el('meta').textContent=`${plan.w.toLocaleString()} × ${plan.h.toLocaleString()} px`;
   const label={across:'横向',down:'纵向',grid:'每行两张'}[mode];
   const area=state.items.reduce((a,p)=>a+p.w*p.h,0);
-  el('geometry').textContent=`当前：${label} · ${state.items.length} 张 · ${area<plan.w*plan.h?'尺寸不同，空白处保留透明':'边缘直接对齐'}`;
+  el('geometry').textContent=`当前：${label} · ${state.items.length} 张 · ${area<plan.w*plan.h?'尺寸不同，空白处'+(format('stitch-format').ext==='jpg'?'填白':'保留透明'):'边缘直接对齐'}`;
   paint(el('preview'),plan,Math.min(1,1200/plan.w,1000/plan.h));el('save').disabled=state.busy;
 }
+el('stitch-format').onchange=()=>{
+ el('save').textContent='下载原像素 '+format('stitch-format').label;
+ render();
+};
 el('layout').onchange=render;el('clear').onclick=()=>{if(!state.busy){revoke(state.items);state.items=[];status('');render()}};
 el('save').onclick=async()=>{
   const j=state.layout;if(!j||state.busy)return;
   if(j.w>32767||j.h>32767||j.w*j.h>80000000){status('画布超过此工具的 8,000 万像素或单边 32,767 像素保护上限。可改成网格或分批导出，不会自动缩图。',true);return}
-  setBusy(true);status('正在导出原像素 PNG…');let c;
+  const fmt=format('stitch-format');setBusy(true);status('正在导出原像素 '+fmt.label+'…');let c;
   try{
-    c=document.createElement('canvas');paint(c,j,1);
-    const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('浏览器无法编码这张大图。')),'image/png'));
-    const a=document.createElement('a'), url=URL.createObjectURL(blob);a.href=url;a.download=`stitched-${j.w}x${j.h}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status(`已生成 ${j.w} × ${j.h} PNG。`)
+    c=document.createElement('canvas');paint(c,j,1,fmt);
+    const blob=await encode(c,fmt,'浏览器无法以 '+fmt.label+' 编码这张大图。');
+    const a=document.createElement('a'), url=URL.createObjectURL(blob);a.href=url;a.download=`stitched-${j.w}x${j.h}.${fmt.ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status(`已生成 ${j.w} × ${j.h} ${fmt.label}。`)
   }catch(e){status(e.message,true)}finally{if(c){c.width=1;c.height=1}setBusy(false)}
 };
 // Grid boundaries are computed in original integer pixels, never from the scaled preview.
@@ -212,9 +242,9 @@ function downloadSplit(blob,name){
 }
 let mode='stitch';
 const split={image:null,busy:false,pieces:[]};
-function tileName(original,index,batch=1){
+function tileName(original,index,batch=1,fmt=formats.png){
  const base=original.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/[. ]+$/,'').trim().slice(0,100)||'image';
- return base+(batch>1?'-'+batch:'')+'_'+String(index+1).padStart(2,'0')+'.png';
+ return base+(batch>1?'-'+batch:'')+'_'+String(index+1).padStart(2,'0')+'.'+fmt.ext;
 }
 function switchTool(next,write=true){
  mode=next==='split'?'split':'stitch';
@@ -227,7 +257,7 @@ function splitStatus(message,error=false){el('split-status').textContent=message
 function splitPreset(value){const [r,c]=value.split('x');el('split-rows').value=r;el('split-cols').value=c;renderSplit();}
 function splitBusy(value){
  split.busy=value;
- for(const id of ['split-drop','split-rows','split-cols','split-clear'])el(id).disabled=value;
+ for(const id of ['split-drop','split-rows','split-cols','split-clear','split-format'])el(id).disabled=value;
  for(const b of document.querySelectorAll('#split-presets button, #split-results button'))b.disabled=value;
  el('split-save').disabled=el('split-save-all').disabled=value||!split.pieces.length;
 }
@@ -244,6 +274,8 @@ async function addSplit(files){
  finally{splitBusy(false)}
 }
 function renderSplit(){
+ const fmt=format('split-format');
+ el('split-save-all').textContent='下载全部 '+fmt.label;
  const p=split.image,c=el('split-preview'),host=el('split-results');
  host.replaceChildren();split.pieces=[];
  el('split-empty').hidden=!!p;c.hidden=!p;el('split-clear').hidden=!p;el('split-save').disabled=el('split-save-all').disabled=true;
@@ -265,20 +297,20 @@ function renderSplit(){
   if(w>=20&&h>=20){g.fillStyle='#151718e8';g.fillRect(x+3,y+3,size*1.95,size+7);g.fillStyle='#e3fa8c';g.fillText(String(i+1),x+6,y+7+size*.38);}
   const li=document.createElement('li'), label=document.createElement('span');
   label.textContent='第 '+(i+1)+' 片 · '+rect.w+' × '+rect.h+' px';
-  li.append(label,btn('下载 PNG','下载第 '+(i+1)+' 片 PNG',()=>exportSplit('one',i),split.busy));
+  li.append(label,btn('下载 '+fmt.label,'下载第 '+(i+1)+' 片 '+fmt.label,()=>exportSplit('one',i),split.busy));
   host.append(li);
  }
- el('split-layout-status').textContent='共 '+split.pieces.length+' 片，顺序从左到右、从上到下。分割线和编号不会出现在导出图里。';
+ el('split-layout-status').textContent='共 '+split.pieces.length+' 片，顺序从左到右、从上到下。分割线和编号不会出现在导出图里。'+(fmt.ext==='jpg'?' JPEG 的透明区域填白。':'');
  el('split-save').disabled=el('split-save-all').disabled=split.busy;
 }
 async function exportSplit(kind,index){
  if(split.busy||!split.image||!split.pieces.length)return;
- const p=split.image,pieces=split.pieces,entries=[];let total=0;
+ const fmt=format('split-format'),p=split.image,pieces=split.pieces,entries=[];let total=0;
  const wanted=kind==='one'?[index]:pieces.map((_,i)=>i);
  splitBusy(true);const c=document.createElement('canvas');
  try{
   let dir=null;
-  if(kind==='png'&&typeof window.showDirectoryPicker==='function'){
+  if(kind==='all'&&typeof window.showDirectoryPicker==='function'){
    try{dir=await window.showDirectoryPicker({mode:'readwrite'});}
    catch(e){if(e.name==='AbortError'){splitStatus('未选择保存文件夹。');return;}}
   }
@@ -287,7 +319,7 @@ async function exportSplit(kind,index){
    let found=false;
    for(;batch<=100;batch++){
     const existing=await Promise.all(wanted.map(async i=>{
-     const name=tileName(p.name,i,batch);
+     const name=tileName(p.name,i,batch,fmt);
      try{await dir.getFileHandle(name);return true;}
      catch(e){if(e.name==='NotFoundError')return false;if(e.name==='TypeMismatchError')return true;throw e;}
     }));
@@ -300,24 +332,24 @@ async function exportSplit(kind,index){
    if(w>32767||h>32767||w*h>80000000)throw Error('有分片超过浏览器保护尺寸，请增加行列数，不会自动缩小原图。');
    splitStatus('正在导出第 '+(i+1)+' 片…');c.width=w;c.height=h;
    const g=c.getContext('2d');if(!g)throw Error('浏览器无法分配分片画布。');
-   g.imageSmoothingEnabled=false;g.drawImage(p.img,x,y,w,h,0,0,w,h);
-   const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('浏览器无法编码该分片。')),'image/png'));
-   const name=tileName(p.name,i,batch);
+   fillWhite(g,w,h,fmt);g.imageSmoothingEnabled=false;g.drawImage(p.img,x,y,w,h,0,0,w,h);
+   const blob=await encode(c,fmt,'浏览器无法以 '+fmt.label+' 编码该分片。');
+   const name=tileName(p.name,i,batch,fmt);
    if(kind==='one'){downloadSplit(blob,name);break;}
    if(dir){
     const handle=await dir.getFileHandle(name,{create:true});
     const stream=await handle.createWritable();
     try{await stream.write(blob);await stream.close()}catch(e){await stream.abort().catch(()=>{});throw e;}
-   }else if(kind==='png'){
+   }else if(kind==='all'){
     downloadSplit(blob,name);
    }else{
     total+=blob.size;
-    if(total>150*1024*1024)throw Error('ZIP 已超过 150 MB，请使用下载全部 PNG 或分开下载。');
+    if(total>150*1024*1024)throw Error('ZIP 已超过 150 MB，请使用下载全部或分开下载。');
     entries.push({name,bytes:new Uint8Array(await blob.arrayBuffer())});
    }
   }
   if(kind==='zip')downloadSplit(zipFiles(entries),'x-image-tiles-'+pieces.length+'.zip');
-  splitStatus(kind==='zip'?'已生成 '+entries.length+' 张原像素 PNG 的 ZIP。':kind==='one'?'已生成 '+tileName(p.name,index)+'。':dir?'已保存 '+pieces.length+' 张带序号的 PNG。':'已请求下载 '+pieces.length+' 张 PNG。若浏览器询问，请允许下载多个文件。');
+  splitStatus(kind==='zip'?'已生成 '+entries.length+' 张原像素 '+fmt.label+' 的 ZIP。':kind==='one'?'已生成 '+tileName(p.name,index,1,fmt)+'。':dir?'已保存 '+pieces.length+' 张带序号的 '+fmt.label+'。':'已请求下载 '+pieces.length+' 张 '+fmt.label+'。若浏览器询问，请允许下载多个文件。');
  }catch(e){splitStatus(e.message,true)}
  finally{c.width=c.height=1;splitBusy(false)}
 }
@@ -330,7 +362,8 @@ el('split-presets').onclick=e=>{const preset=e.target.closest('button[data-grid]
 el('split-rows').oninput=renderSplit;el('split-cols').oninput=renderSplit;
 el('split-clear').onclick=()=>{if(!split.busy&&split.image){revoke([split.image]);split.image=null;splitStatus('');renderSplit();}};
 el('split-save').onclick=()=>exportSplit('zip');
-el('split-save-all').onclick=()=>exportSplit('png');
+el('split-save-all').onclick=()=>exportSplit('all');
+el('split-format').onchange=renderSplit;
 if(typeof location!=='undefined'){
  switchTool(location.hash==='#split'?'split':'stitch',false);
  window.addEventListener('hashchange',()=>switchTool(location.hash==='#split'?'split':'stitch',false));
