@@ -1,20 +1,6 @@
 # 𝕏-Media Helper
 
-从 X 帖子下载原图、视频和动图，也能把分片拼回一张图，或把整图拆成几片。手机和电脑都能用，不用登录这个工具。
-
-**[打开 𝕏-Media Helper](https://asubtts.github.io/X-Media-Helper/)** · [直接拆图](https://asubtts.github.io/X-Media-Helper/#split)
-
-## 怎么用
-
-| 你想做什么 | 操作 |
-| --- | --- |
-| 下载 X 帖子的素材 | 粘贴公开帖子链接，点「读取媒体」。单图默认保存原文件；视频可下载 X 提供的最高可用画质 MP4；X 动图可另存为 GIF。 |
-| 拼回一张图 | 导入帖子里的分片，或拖入本地图片。拖动调整顺序，手机可点「上移」「下移」。如果是几张竖长条，选「横向」。 |
-| 把整图拆成几片 | 打开「拆分图片」，选取整图，设置行列。要切成四张竖长条，就选 **1 行 × 4 列**。分片按顺序编号，可逐张下载或一次打包。 |
-
-图片支持 PNG 和 JPEG，拼拆时不缩放。浅色和深色可以在页面右上角切换。仅支持公开 X 帖子，不支持私密帖子、直播或外部播放器。GIF 转换最长 20 秒，长边最多 480 像素。
-
-## 技术栈
+[中文](#中文) · [English](#english) · [打开网站 / Open the tool](https://asubtts.github.io/X-Media-Helper/)
 
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css&logoColor=white)
@@ -23,4 +9,34 @@
 ![FxEmbed](https://img.shields.io/badge/FxEmbed-0F1419?style=flat-square)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-24292F?style=flat-square&logo=github&logoColor=white)
 
-本地图片和 GIF 转换都在浏览器内处理；公开帖子通过 FxEmbed 查询，文件从 X 的 CDN 获取。
+## 中文
+
+从公开 X 帖子下载原图、视频和动图，也能把分片拼回原图，或把一张图拆成几片。手机和电脑都能用，无需注册。
+
+**[打开工具](https://asubtts.github.io/X-Media-Helper/)** · [直接拆图](https://asubtts.github.io/X-Media-Helper/#split)
+
+| 你想做什么 | 操作 |
+| --- | --- |
+| 下载 X 媒体 | 粘贴公开帖子链接，点「读取媒体」。单张图片默认保存原文件；视频下载 X 提供的最高可用画质 MP4；X 动图可保存为 MP4 或转成 GIF。 |
+| 拼回一张图 | 导入帖子的分片，或拖入本地图片。拖动调整顺序，手机可点「上移」「下移」。竖长条并排时，布局选「横向」。 |
+| 拆分图片 | 点「拆分图片」并选图。默认 **1 行 × 3 列**，从左到右切成三条竖图。可自定义行列，分片依序编号，可逐张保存或打包下载。 |
+
+拼图和拆图不缩放，支持导出 PNG 或 JPEG。浅色和深色在右上角切换。仅支持公开 X 帖子，不支持私密帖、直播或外部播放器。GIF 转换最长 20 秒，长边最多 480 像素。
+
+本地图片和 GIF 转换在浏览器里处理。公开帖子通过 FxEmbed 查询，媒体从 X 的 CDN 获取。
+
+## English
+
+Download original images, videos, and animated GIFs from public X posts. Stitch image strips back together or split an image into tiles. It works on desktop and mobile without an account.
+
+**[Open the tool](https://asubtts.github.io/X-Media-Helper/)** · [Go straight to image splitting](https://asubtts.github.io/X-Media-Helper/#split)
+
+| What you want to do | How |
+| --- | --- |
+| Download media from X | Paste a public post URL and click **读取媒体** (Load media). A single image downloads as the original file by default. Videos download as the highest-quality MP4 available from X. X animations can be saved as MP4 or converted to GIF. |
+| Stitch images | Import a post's images or drop in local files. Drag to reorder, or tap **上移** / **下移** (Move up / Move down) on mobile. Choose **横向** (Horizontal) to place vertical strips side by side. |
+| Split an image | Open **拆分图片** (Split images) and choose an image. The default is **1 row × 3 columns**, producing three vertical strips from left to right. You can change the grid and download the numbered tiles individually or as a ZIP. |
+
+Stitching and splitting preserve pixel dimensions and support PNG and JPEG export. The top-right button switches between light and dark mode. Private posts, live streams, and external players are unsupported. GIF conversion is limited to clips of up to 20 seconds and a maximum long edge of 480 pixels.
+
+Local images and GIF conversion are handled in your browser. Public posts are looked up through FxEmbed, and media files come from X's CDN.
