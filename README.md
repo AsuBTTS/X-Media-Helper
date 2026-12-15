@@ -1,4 +1,4 @@
-# XMedia Helper
+# 𝕏-Media Helper
 
 [打开网站](https://asubtts.github.io/jiepian/)
 
