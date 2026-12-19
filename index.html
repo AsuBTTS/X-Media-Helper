@@ -31,9 +31,9 @@
 <nav class="modes" aria-label="工具入口"><button id="mode-stitch" type="button" aria-controls="stitch-panel" aria-pressed="true">下载与拼接</button><button id="mode-split" type="button" aria-controls="split-panel" aria-pressed="false">拆分图片</button></nav>
 <div id="stitch-panel">
 <section><form id="source"><div class="post-field"><input id="post" aria-label="X 帖子链接" placeholder="粘贴 x.com 或 twitter.com 帖子链接" inputmode="url" spellcheck="false" autocapitalize="none" required><button type="button" id="clear-post" aria-label="清空链接" title="清空链接" hidden>×</button></div><button type="button" id="paste-post">粘贴</button><button id="import" class="primary">读取媒体</button></form><p class="note">支持公开 X 帖子。原图按发帖顺序导入，单张可直接下载。拖入的本地图不会上传。</p><div id="status" role="status" aria-live="polite"></div></section>
-<section id="movies" hidden><h2>视频与动图</h2><ul id="movie-list"></ul><p class="note">MP4 保留 X 提供的画质。X 动图本身是 MP4；转换为 GIF 时最长支持 20 秒，最长边不超过 480 像素。</p><p id="movie-status" role="status" class="note"></p><a id="movie-ready" class="download-link" hidden></a></section>
+<section id="movies" hidden><h2>视频与动图</h2><ul id="movie-list"></ul><p class="note">X 动图默认保存为 GIF（最长 20 秒，长边最多 480 像素）。普通视频直接保存 MP4。</p><p id="movie-status" role="status" class="note"></p><a id="movie-ready" class="download-link" hidden></a></section>
 <div class="tools"><aside><h2>图片顺序</h2><button id="drop" class="drop" type="button">拖入图片，或点这里选图</button><input id="files" type="file" accept="image/*" multiple hidden><ol id="tiles" class="tiles"></ol><p id="hint" class="note">把拆开的图片拖进来，或从上方导入推文。列表可拖动排序，手机可点上移、下移。</p><button id="clear" type="button" hidden style="margin-top:10px">清空</button></aside>
-<section><div class="bar"><label for="layout">布局</label><select id="layout"><option value="auto">自动</option><option value="across">横向</option><option value="down">纵向</option><option value="grid">每行两张</option></select><span id="meta" class="meta"></span></div><div class="stage"><p id="empty">等待图片</p><canvas id="preview" aria-label="拼接预览" hidden></canvas></div><div class="format-picker"><span id="stitch-format-label">图片格式</span><input type="hidden" id="stitch-format" value="png"><div class="format-options" role="group" aria-labelledby="stitch-format-label" id="stitch-format-choices"><button id="original-option" type="button" data-format="original" aria-pressed="false" hidden disabled>原文件</button><button id="stitch-format-png" type="button" data-format="png" aria-pressed="true">PNG</button><button id="stitch-format-jpg" type="button" data-format="jpg" aria-pressed="false">JPEG</button></div></div><div class="jpeg-quality" id="stitch-quality-box" hidden><label for="stitch-quality">JPEG 质量</label><input id="stitch-quality" type="range" min="75" max="100" step="1" value="85"><output for="stitch-quality" id="stitch-quality-value">85%</output></div><div class="bar"><button class="primary" id="save" disabled>下载原像素 PNG</button><span id="stitch-size" class="meta" aria-live="polite" hidden></span><p id="geometry" class="note">预览缩小不影响导出尺寸。</p></div></section></div></div>
+<section><div class="bar"><label for="layout">布局</label><select id="layout"><option value="auto">自动</option><option value="across">横向</option><option value="down">纵向</option><option value="grid">每行两张</option></select><span id="meta" class="meta"></span></div><div class="stage"><p id="empty">等待图片</p><canvas id="preview" aria-label="拼接预览" hidden></canvas></div><div class="format-picker"><span id="stitch-format-label">图片格式</span><input type="hidden" id="stitch-format" value="png"><div class="format-options" role="group" aria-labelledby="stitch-format-label" id="stitch-format-choices"><button id="original-option" type="button" data-format="original" aria-pressed="false" hidden disabled>原文件</button><button id="stitch-format-png" type="button" data-format="png" aria-pressed="true">PNG</button><button id="stitch-format-jpg" type="button" data-format="jpg" aria-pressed="false">JPEG</button></div></div><div class="jpeg-quality" id="stitch-quality-box" hidden><label for="stitch-quality">JPEG 质量</label><input id="stitch-quality" type="range" min="75" max="100" step="1" value="85"><output for="stitch-quality" id="stitch-quality-value">85%</output></div><div class="bar"><button class="primary" id="save" disabled>下载原像素 PNG</button><span id="stitch-size" class="meta" aria-live="polite" hidden></span><button id="stitch-batch" type="button" hidden disabled>批量下载原图（ZIP）</button><a id="stitch-batch-ready" class="download-link" hidden>再次下载 ZIP</a><p id="geometry" class="note">预览缩小不影响导出尺寸。</p></div></section></div></div>
 <div id="split-panel" hidden><section id="split-link-panel"><h2>从链接导入图片</h2><form id="split-source"><div class="post-field"><input id="split-post" aria-label="拆分用的图片链接" placeholder="粘贴图片直链或 X 帖子链接" inputmode="url" spellcheck="false" autocapitalize="none" required><button type="button" id="split-clear-post" aria-label="清空拆分链接" title="清空链接" hidden>×</button></div><button type="button" id="split-paste-post">粘贴</button><button id="split-import" class="primary" type="submit">读取图片</button></form><p id="split-source-status" class="note" role="status"></p><div id="split-choices" hidden><h3 id="split-choice-heading" class="split-choice-title">选择要拆的图片</h3><ol id="split-choice-list" class="split-choice-list" aria-labelledby="split-choice-heading"></ol></div></section><div class="tools">
 <aside><h2>选择一张图片</h2><button id="split-drop" class="drop" type="button">拖入整张图片，或点这里选图</button><input id="split-file" type="file" accept="image/*" multiple hidden>
 <div class="split-help"><p>默认按行列等分。</p><p>拖动预览里的分割线，可调整每片的大小。</p><p>导出保留原始像素，不缩放。</p><p>本地图片不会上传。</p></div>
@@ -52,6 +52,8 @@
 const englishMessages={"浅色":"Light","深色":"Dark","切换到":"Switch to ","模式":" mode","计算文件大小…":"Calculating file size…","暂无法预估文件大小":"File size is unavailable"," 字节":" bytes","无法预估文件大小":"Could not calculate file size","请粘贴公开 X / Twitter 帖子的完整链接。":"Paste the full URL of a public X / Twitter post.","浏览器连不上 FxEmbed。检查网络，或下载原图后手动选图。":"Could not reach FxEmbed. Check your connection, or save the original images and add them manually.","FxEmbed 没找到这条帖子。请确认它可公开访问。":"FxEmbed could not find the post. Make sure it is public.","FxEmbed 暂时无法读取该帖（HTTP ":"FxEmbed could not load the post (HTTP ","该帖没有可下载的原图或 MP4。直播和外部播放器不支持。":"This post has no downloadable image or MP4. Live streams and external players are not supported.","X 未返回 MP4 文件。":"X did not return an MP4 file.","视频超过站内处理上限，请打开 X 原文件保存。":"This video exceeds the tool's size limit. Open the original file on X to save it.","X 返回了不完整的视频文件。":"X returned an incomplete video file.","浏览器无法解码该动图的视频源。":"Your browser could not decode the source video for this animation.","读取动图帧超时，请改用原始 MP4。":"Reading animation frames timed out. Download the original MP4 instead.","无法确定动图长度或尺寸，请改用 MP4。":"Could not determine the animation size or duration. Download the MP4 instead.","浏览器只转换 20 秒以内的动图。可下载完整 MP4。":"Your browser can convert GIFs up to 20 seconds long. The complete MP4 is still available.","X 动图":"X GIF","X 视频":"X video","打开 X 原文件":"Open original file","正在读取 X 原文件…":"Loading original file…","正在转换 GIF：%1 / %2 帧…":"Converting GIF: %1 / %2 frames…","下载 %1（%2）":"Download %1 (%2)","文件已就绪。浏览器没自动保存时，可以点下面的链接。":"Your file is ready. If the download did not start, use the link below.","浏览器无法读取 X 原文件。":"Your browser could not read the original file from X."," 也可以试试「打开 X 原文件」。":" You can also try “Open original file.”","下载 MP4":"Download MP4","下载原始 MP4":"Download original MP4","下载 GIF":"Download GIF","将 X 动图转换为 GIF":"Convert the X animation to GIF","X 原图下载失败（HTTP ":"Could not download the original from X (HTTP ","），未使用缩略图。":"). No thumbnail was substituted.","X 没有返回图片。":"X did not return an image.","无法解码图片：":"Could not decode image: ","已加入 %1 张；%2":"Added %1 image(s); %2","已加入 %1 张。":"Added %1 image(s).","剪贴板没有文本，可直接在输入框粘贴。":"Clipboard is empty. You can paste directly into the field.","浏览器未允许读取剪贴板。请长按输入框粘贴，或用 Ctrl/⌘ + V。":"Clipboard access was blocked. Long-press the field to paste, or use Ctrl/⌘ + V.","正在读取帖子媒体…":"Loading media from this post…","已找到 %1 个视频或动图。":"Found %1 video or GIF file(s).","正在加载原图 %1 / %2…":"Loading original image %1 of %2…","帖子图 %1":"Post image %1","第 %1 张：%2":"Image %1: %2","已导入单张原图，可直接下载。":"Original image loaded. You can download it directly.","已按贴文顺序导入 %1 张原图。":"Imported %1 original images in post order."," 现有图片未替换。":" Existing images were not replaced.","下载":"Download","上移":"Move up","上移第 ":"Move up image "," 张":"","下移":"Move down","下移第 ":"Move down image ","删除第 ":"Remove image ","浏览器无法分配画布。":"Your browser could not create the canvas.","下载原文件":"Download original file","下载原像素 ":"Download full-size ","预览缩小不影响导出尺寸。":"The smaller preview does not affect export size.","横向":"Horizontal","纵向":"Vertical","每行两张":"Two per row","单张图片，无需拼接。":"One image. No stitching needed.","当前：%1 · %2 张 · %3":"%1 layout · %2 image(s) · %3","尺寸不同，空白处":"Uneven image sizes. Empty space is ","填白":"white","保留透明":"transparent","边缘直接对齐":"edges aligned","已发起原文件下载。":"Original file download started.","画布超过此工具的 8,000 万像素或单边 32,767 像素保护上限。可改成网格或分批导出，不会自动缩图。":"The canvas exceeds 80 million pixels or 32,767 pixels on one side. Try a grid or export in smaller batches. Images will not be resized automatically.","正在导出原像素 ":"Exporting full-size ","浏览器无法以 ":"Your browser could not encode this large image as "," 编码这张大图。":".","已生成 %1 × %2 %3。":"Created %1 × %2 %3.","请设置 2 到 20 片。行列数不能超过图片对应的像素数。":"Choose 2 to 20 tiles. Row and column counts cannot exceed the image's pixel dimensions.","选择第 ":"Select image "," 张：":": ","已读取 ":"Loaded ","正在加载第 ":"Loading original image "," 张原图…":"…","已选第 ":"Selected image "," 张，可点击其他缩略图更换。":". Pick another thumbnail to switch.","\n当前图片未替换。":"\nThe current image was not replaced.","找到 ":"Found "," 张本地图，请选一张。":" local images. Choose one.","正在读取图片…":"Loading image…","浏览器未允许读取剪贴板，请长按输入框粘贴。":"Clipboard access was blocked. Long-press the field to paste.","网络图片":"Image from link","请输入 HTTP 或 HTTPS 图片链接。":"Enter an HTTP or HTTPS image URL.","网页无法读取未加密的 HTTP 图片。请使用 HTTPS 链接，或保存后上传。":"Insecure HTTP images cannot be imported here. Use an HTTPS link or save and upload the image.","无法从这个地址读取图片。若网站禁止跨站访问，请先保存图片再拖入。":"Could not load an image from this URL. If the site blocks cross-origin requests, save the image and drop it into the tool.","图片地址暂时不可用（HTTP ":"Image URL is unavailable (HTTP ","该 URL 没返回图片。请粘贴图片直链，而不是网页地址。":"This URL did not return an image. Paste a direct image URL rather than a web page.","正在读取帖子图片…":"Loading images from this post…","请输入图片直链或公开 X 帖子链接。":"Enter a direct image URL or a public X post URL.","已载入链接图片。":"Image loaded from link.","这条帖子没有可拆分的图片。":"This post has no image to split.","已载入帖子原图。":"Original image loaded from the post."," 张图，请选一张。":" images. Choose one.","有分片超过浏览器保护尺寸，请增加行列数，不会自动缩小原图。":"A tile exceeds the browser's canvas limit. Increase the number of rows or columns. The original image will not be resized.","浏览器无法分配分片画布。":"Your browser could not create a canvas for the tile.","下载全部 ":"Download all "," 像素":" pixels","第 ":"No. "," 条":" ","竖":"vertical","横":"horizontal","分割线":" cut line"," 片 · ":" · ","下载 ":"Download ","下载第 ":"Download tile "," 片 ":" · ","共 ":""," 片，顺序从左到右、从上到下。\n分割线和编号不会出现在导出图里。":" tiles, ordered left to right, then top to bottom.\nCut lines and numbers are not included in exported images.","\nJPEG 的透明区域填白。":"\nJPEG fills fully transparent areas with white.","全部图片 ":"All images: ","超过 ZIP 上限":"Over the ZIP size limit","图片 ":"Images: ","请选择保存文件夹…":"Choose a destination folder…","已取消选择文件夹。也可直接下载 ZIP。":"Folder selection canceled. You can still download a ZIP.","正在准备 ZIP…":"Preparing ZIP…","正在准备 ":"Preparing ","这个文件夹已有同名分片，请选择其他保存位置。":"This folder already contains files with those names. Choose a different folder.","正在处理第 ":"Processing tile "," 片…":"…"," 编码该分片。":" for this tile.","再次下载 ":"Download again: ","ZIP 已超过 150 MB，请逐张下载，或在支持文件夹保存的浏览器中下载全部。":"The ZIP exceeds 150 MB. Download tiles individually or use a browser that supports saving to a folder.","点这里下载 ZIP（":"Download ZIP (","ZIP 已就绪，内含 ":"ZIP ready. It contains "," 张带序号的 ":" numbered ","。若没开始下载，请点下方链接。":" files. If the download did not start, use the link below.","分片已就绪。若没开始下载，请点下方链接。":"The tile is ready. If the download did not start, use the link below.","已保存 ":"Saved "," 到所选文件夹。":" to the selected folder.","粘贴":"Paste"};
 const englishStatic={"JPEG 质量":"JPEG quality","下载公开 X 帖子的原图、视频和动图，也能在浏览器里拼接、拆分图片。":"Download images, videos, and GIFs from public X posts. Stitch or split images in your browser.","切换外观":"Switch appearance","深色":"Dark","下载 X 的原图、视频和动图，也能拼接或拆分图片。":"Download images, videos, and GIFs from X. Stitch or split images.","工具入口":"Tool navigation","下载与拼接":"Download & stitch","拆分图片":"Split images","X 帖子链接":"X post URL","粘贴 x.com 或 twitter.com 帖子链接":"Paste an x.com or twitter.com post URL","清空链接":"Clear link","粘贴":"Paste","读取媒体":"Load media","支持公开 X 帖子。原图按发帖顺序导入，单张可直接下载。拖入的本地图不会上传。":"Public X posts only. Images load in post order. A single image can be downloaded directly. Local images are never uploaded.","视频与动图":"Videos & GIFs","MP4 保留 X 提供的画质。X 动图本身是 MP4；转换为 GIF 时最长支持 20 秒，最长边不超过 480 像素。":"MP4 keeps the quality supplied by X. X animations are served as MP4. GIF conversion supports up to 20 seconds and a 480 px long edge.","图片顺序":"Image order","拖入图片，或点这里选图":"Drop images here or click to browse","把拆开的图片拖进来，或从上方导入推文。列表可拖动排序，手机可点上移、下移。":"Drop in image strips or import them from a post. Drag to reorder, or use Move up and Move down on mobile.","清空":"Clear all","布局":"Layout","自动":"Auto","横向":"Horizontal","纵向":"Vertical","每行两张":"Two per row","等待图片":"No images yet","拼接预览":"Stitch preview","图片格式":"Image format","原文件":"Original file","下载原像素 PNG":"Download full-size PNG","预览缩小不影响导出尺寸。":"The smaller preview does not affect export size.","从链接导入图片":"Import from a link","拆分用的图片链接":"Image URL for splitting","粘贴图片直链或 X 帖子链接":"Paste a direct image link or an X post URL","清空拆分链接":"Clear image link","读取图片":"Load image","选择要拆的图片":"Choose an image to split","选择一张图片":"Choose an image","拖入整张图片，或点这里选图":"Drop an image here or click to browse","默认按行列等分。":"Rows and columns are evenly spaced by default.","拖动预览里的分割线，可调整每片的大小。":"Drag the cut lines in the preview to resize the tiles.","导出保留原始像素，不缩放。":"Exports keep the original pixels without scaling.","本地图片不会上传。":"Local images are never uploaded.","行":"Rows","增加行数":"Increase rows","减少行数":"Decrease rows","列":"Columns","增加列数":"Increase columns","减少列数":"Decrease columns","最多拆成 20 片。":"Up to 20 tiles.","其他切法":"Other layouts","常用切法":"Quick layouts","左右两片":"Two side by side","上下两片":"Two stacked","四宫格":"2 × 2 grid","恢复等分":"Reset to equal sizes","移除图片":"Remove image","分片预览":"Split preview","等待整张图片":"No image yet","带分割线的预览":"Image preview with cut lines","下载全部 PNG":"Download all PNG","打包下载 ZIP":"Download as ZIP","再次下载":"Download again"};
 
+Object.assign(englishStatic,{"X 动图默认保存为 GIF（最长 20 秒，长边最多 480 像素）。普通视频直接保存 MP4。":"X animations save as GIF by default (up to 20 seconds and a 480-pixel long edge). Regular videos save as MP4."});
+Object.assign(englishMessages,{"批量下载原图（ZIP）":"Download originals (ZIP)","再次下载 ZIP":"Download ZIP again","下载合并图":"Download stitched image","打开原始 MP4":"Open source MP4","正在打包 %1 张原图…":"Packing %1 original images…","ZIP 已就绪，内含 %1 张未重新编码的原图。":"ZIP ready with %1 original images, without re-encoding.","原图总大小超过 150 MB，请分批打包。":"Original images exceed 150 MB. Download in smaller batches."});
 const locale=document.documentElement?.dataset?.language==='en'?'en':'zh';
 function tr(key,...args){
  const value=locale==='en'?(englishMessages[key]??key):key;
@@ -324,7 +326,7 @@ function renderMovies(list,id){
   const row=document.createElement('li'),info=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('small'),bar=document.createElement('div');
   title.textContent=m.gif?tr("X 动图"):tr("X 视频");detail.textContent=[m.w&&m.h?`${m.w} × ${m.h} px`:'',m.size?sizeText(m.size):''].filter(Boolean).join(' · ');
   info.append(title,detail);bar.className='bar';
-  const original=document.createElement('a');original.href=m.url;original.target='_blank';original.rel='noopener noreferrer';original.className='download-link';original.textContent=tr("打开 X 原文件");
+  const original=document.createElement('a');original.href=m.url;original.target='_blank';original.rel='noopener noreferrer';original.className='download-link';original.textContent=tr(m.gif?"打开原始 MP4":"打开 X 原文件");
   const output=async gif=>{
    if(mediaExporting)return;
    mediaExporting=true;el('movie-ready').hidden=true;if(mediaFileUrl){URL.revokeObjectURL(mediaFileUrl);mediaFileUrl=''}
@@ -340,11 +342,13 @@ function renderMovies(list,id){
     const name=`x-${id}_${String(m.index).padStart(2,'0')}.${gif?'gif':'mp4'}`, ready=el('movie-ready');
     ready.href=mediaFileUrl;ready.download=name;setActionLabel(ready,tr("下载 %1（%2）",gif?'GIF':'MP4',sizeText(blob.size)),'download');ready.hidden=false;ready.click();
     report(tr("文件已就绪。浏览器没自动保存时，可以点下面的链接。"));
-   }catch(e){report((e instanceof TypeError?tr("浏览器无法读取 X 原文件。"):e.message)+tr(" 也可以试试「打开 X 原文件」。"))}
+   }catch(e){report((e instanceof TypeError?tr("浏览器无法读取 X 原文件。"):e.message)+(m.gif?"":tr(" 也可以试试「打开 X 原文件」。")))}
    finally{mediaExporting=false;for(const b of el('movie-list').querySelectorAll('button'))b.disabled=false}
   };
-  bar.append(btn(tr("下载 MP4"),tr("下载原始 MP4"),()=>output(false),mediaExporting));
-  if(m.gif)bar.append(btn(tr("下载 GIF"),tr("将 X 动图转换为 GIF"),()=>output(true),mediaExporting));
+  const download=m.gif
+   ?btn(tr("下载 GIF"),tr("下载 GIF"),()=>output(true),mediaExporting)
+   :btn(tr("下载 MP4"),tr("下载 MP4"),()=>output(false),mediaExporting);
+  download.classList.add('primary');bar.append(download);
   bar.append(original);row.append(info,bar);el('movie-list').append(row);
  }
 }
@@ -363,7 +367,7 @@ async function load(blob,name){
   return {url,img,blob,name,w:img.naturalWidth,h:img.naturalHeight,id:++state.serial};
 }
 function revoke(items){for(const p of items)URL.revokeObjectURL(p.url)}
-function setBusy(value){state.busy=value;el('stitch-format').disabled=value;el('import').disabled=value;el('drop').disabled=value;el('clear').disabled=value;el('save').disabled=value||!state.layout;syncFormatBar('stitch')}
+function setBusy(value){state.busy=value;el('stitch-format').disabled=value;el('import').disabled=value;el('drop').disabled=value;el('clear').disabled=value;el('save').disabled=value||!state.layout;el('stitch-batch').disabled=value||state.items.length<2;syncFormatBar('stitch')}
 async function add(files){
   if(state.busy||!files.length)return;
   setBusy(true);
@@ -393,7 +397,7 @@ el('source').onsubmit=async e=>{
   let loaded=[];try{
     const {id,photos:items,videos}=await fetchPost(el('post').value);
     renderMovies(videos,id);
-    if(!items.length){status(tr("已找到 %1 个视频或动图。",videos.length));return}
+    if(!items.length){revoke(state.items);state.items=[];render();status(tr("已找到 %1 个视频或动图。",videos.length));return}
     for(const [i,p] of items.entries()){
       status(tr("正在加载原图 %1 / %2…",i+1,items.length));
       try{loaded.push(await load(await fetchImage(p),tr("帖子图 %1",i+1)))}
@@ -469,13 +473,20 @@ function paint(canvas,job,scale,fmt){
   c.setTransform(scale,0,0,scale,0,0);c.imageSmoothingEnabled=scale!==1;
   for(const {p,x,y} of job.positions)c.drawImage(p.img,x,y);
 }
+function stitchDownloadLabel(){
+ const fmt=format('stitch-format').label;
+ return originalSingle()?tr("下载原文件"):state.items.length>1?tr("下载合并图")+" ("+fmt+")":tr("下载原像素 ")+fmt;
+}
 function render(){
+  clearBatchReady();
+  const batch=el('stitch-batch');batch.hidden=state.items.length<2;batch.disabled=batch.hidden||state.busy;
+  setActionLabel(batch,tr("批量下载原图（ZIP）"),'download');
   const single=state.items.length===1,sel=el('stitch-format'),opt=el('original-option');
   opt.disabled=opt.hidden=!single;el('layout').disabled=single;
   if(single&&!state.wasSingle)sel.value='original';
   if(!single&&sel.value==='original')sel.value='png';
   state.wasSingle=single;syncFormatBar('stitch');
-  setActionLabel(el('save'),originalSingle()?tr("下载原文件"):tr("下载原像素 ")+format('stitch-format').label,'download');
+  setActionLabel(el('save'),stitchDownloadLabel(),'download');
   list();const has=state.items.length>0;el('empty').hidden=has;el('preview').hidden=!has;
   if(!has){stitchSize(null);state.layout=null;el('save').disabled=true;el('meta').textContent='';el('geometry').textContent=tr("预览缩小不影响导出尺寸。");return}
   const mode=el('layout').value==='auto'?auto(state.items):el('layout').value;
@@ -487,7 +498,6 @@ function render(){
   paint(el('preview'),plan,Math.min(1,1200/plan.w,1000/plan.h));el('save').disabled=state.busy;
 }
 el('stitch-format').onchange=()=>{
- setActionLabel(el('save'),tr("下载原像素 ")+format('stitch-format').label,'download');
  render();
 };
 el('layout').onchange=render;el('clear').onclick=()=>{if(!state.busy){revoke(state.items);state.items=[];status('');render()}};
@@ -540,6 +550,37 @@ function zipFiles(entries){
  u32(e,0,0x06054b50);u16(e,8,entries.length);u16(e,10,entries.length);u32(e,12,centralSize);u32(e,16,offset);
  return new Blob([...bodies,...centers,end],{type:'application/zip'});
 }
+let batchReadyUrl='';
+function clearBatchReady(){
+ const a=el('stitch-batch-ready');a.hidden=true;a.removeAttribute('href');
+ if(batchReadyUrl){const old=batchReadyUrl;batchReadyUrl='';setTimeout(()=>URL.revokeObjectURL(old),60000)}
+}
+function batchEntryName(p,i){
+ const ext={'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp',
+  'image/avif':'avif','image/bmp':'bmp','image/svg+xml':'svg','image/x-icon':'ico','image/tiff':'tif'}[p.blob.type]||'';
+ const name=p.name.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').trim().slice(0,120)||'image';
+ const hasExt=/(?:\.[a-z0-9]{2,8})$/i.test(name);
+ const stem=ext&&hasExt?name.replace(/\.[a-z0-9]{2,8}$/i,''):name;
+ const suffix=ext==='jpg'&&/\.jpeg$/i.test(name)?'jpeg':ext;
+ return String(i+1).padStart(2,'0')+'_'+stem+(suffix?'.'+suffix:'');
+}
+async function batchOriginals(items){
+ if(items.length>65000||items.reduce((sum,p)=>sum+p.blob.size,0)>150*1024*1024)throw Error(tr("原图总大小超过 150 MB，请分批打包。"));
+ const entries=[];
+ for(const [i,p] of items.entries())entries.push({name:batchEntryName(p,i),bytes:new Uint8Array(await p.blob.arrayBuffer())});
+ return zipFiles(entries);
+}
+el('stitch-batch').onclick=async()=>{
+ if(state.busy||state.items.length<2)return;
+ const items=state.items.slice();clearBatchReady();setBusy(true);
+ status(tr("正在打包 %1 张原图…",items.length));
+ try{
+  const blob=await batchOriginals(items),a=el('stitch-batch-ready');
+  batchReadyUrl=URL.createObjectURL(blob);a.href=batchReadyUrl;a.download='x-original-images-'+items.length+'.zip';
+  setActionLabel(a,tr("再次下载 ZIP"),'download');a.hidden=false;a.click();
+  status(tr("ZIP 已就绪，内含 %1 张未重新编码的原图。",items.length));
+ }catch(e){status(e.message,true)}finally{setBusy(false)}
+};
 function downloadSplit(blob,name){
  const a=document.createElement('a'), url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(url),60000);

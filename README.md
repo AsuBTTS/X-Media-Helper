@@ -17,7 +17,8 @@
 
 | 你想做什么 | 操作 |
 | --- | --- |
-| 下载 X 媒体 | 粘贴公开帖子链接，点「读取媒体」。单张图片默认保存原文件；视频下载 X 提供的最高可用画质 MP4；X 动图可保存为 MP4 或转成 GIF。 |
+| 下载 X 媒体 | 粘贴公开帖子链接，点「读取媒体」。单张图片默认保存原文件；X 动图点「下载 GIF」，普通视频点「下载 MP4」。 |
+| 批量下载原图 | 导入多图后，点「批量下载原图（ZIP）」，每张图片单独保留原格式和画质。想拼成一张时，改点「下载合并图」。 |
 | 拼回一张图 | 导入帖子的分片，或拖入本地图片。拖动调整顺序，手机可点「上移」「下移」。竖长条并排时，布局选「横向」。 |
 | 拆分图片 | 点「拆分图片」，拖入本地图片，或粘贴图片直链或公开 X 帖子链接。有多张时先选一张。默认 **1 行 × 3 列**，最多 20 片。用行列输入框旁的 ▲ / ▼ 调数量，其他切法在下方。拖动预览里的分割线可以改变每片大小。分片依序编号，可逐张保存或打包。 |
 
@@ -35,7 +36,8 @@ Download original images, videos, and animated GIFs from public X posts. Stitch 
 
 | What you want to do | How |
 | --- | --- |
-| Download media from X | Paste a public post URL and click **读取媒体** (Load media). A single image downloads as the original file by default. Videos download as the highest-quality MP4 available from X. X animations can be saved as MP4 or converted to GIF. |
+| Download media from X | Paste a public post URL and click **读取媒体** (Load media). A single image downloads as the original file by default. Regular videos download as MP4. X animations download as GIF; the source MP4 is still available as a fallback. |
+| Download original images in bulk | After importing multiple images, use **Download originals (ZIP)** to keep each image in its original format and quality. Use **Download stitched image** to combine them instead. |
 | Stitch images | Import a post's images or drop in local files. Drag to reorder, or tap **上移** / **下移** (Move up / Move down) on mobile. Choose **横向** (Horizontal) to place vertical strips side by side. |
 | Split an image | Open **拆分图片** (Split images). Drop in a local image, or paste a direct image URL or a public X post URL. If several images are available, pick one. The default is **1 row × 3 columns**, with up to 20 tiles total. Use ▲ / ▼ next to the row and column fields, or pick a preset below. Drag the cut lines to resize the tiles. Download the numbered tiles individually or as a ZIP. |
 
